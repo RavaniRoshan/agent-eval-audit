@@ -1,0 +1,10 @@
+{
+  "revision": "demo-1",
+  "expected": 4,
+  "results": {
+    "cart": "pass",
+    "login": "pass",
+    "refund": "fail",
+    "search": "pass"
+  }
+}
