@@ -1,0 +1,244 @@
+{
+  "counts": {
+    "counterexample_disagreement_tasks": 25,
+    "counterexample_summary_rows": 18,
+    "paired_difference_rows": 234,
+    "persistence_complete_rows": 18,
+    "persistence_primary_rows": 18,
+    "policy_comparison_rows": 312,
+    "selection_bias_rows": 30,
+    "stratified_risk_rows": 54,
+    "tie_rows": 144
+  },
+  "first100_budget20_config_diffs": [
+    {
+      "config": "M0",
+      "diffs": {
+        "first_result": 1.1594202898550732,
+        "recent_pair": 0.8695652173913047,
+        "uniform": 2.8260869565217392
+      },
+      "history_discoveries": 7.826086956521739
+    },
+    {
+      "config": "M6",
+      "diffs": {
+        "first_result": 0.29596744358120564,
+        "recent_pair": 0.9200603318250371,
+        "uniform": 2.6431372549019603
+      },
+      "history_discoveries": 7.8431372549019605
+    },
+    {
+      "config": "Q0",
+      "diffs": {
+        "first_result": 3.5965969514356613,
+        "recent_pair": 3.1902118500056647,
+        "uniform": 3.0417582417582416
+      },
+      "history_discoveries": 4.241758241758242
+    },
+    {
+      "config": "Q6",
+      "diffs": {
+        "first_result": 0.3517283201940571,
+        "recent_pair": 0.6547314578005116,
+        "uniform": 0.3764705882352941
+      },
+      "history_discoveries": 1.1764705882352942
+    },
+    {
+      "config": "D0",
+      "diffs": {
+        "first_result": 6.877470355731225,
+        "recent_pair": 2.684416218856863,
+        "uniform": 5.695652173913043
+      },
+      "history_discoveries": 8.695652173913043
+    },
+    {
+      "config": "D6",
+      "diffs": {
+        "first_result": 2.811244979919678,
+        "recent_pair": -0.4047619047619051,
+        "uniform": 1.8181818181818175
+      },
+      "history_discoveries": 6.666666666666666
+    }
+  ],
+  "primary_budget": 20,
+  "primary_paired_differences": [
+    {
+      "baseline": "first_result",
+      "baseline_discoveries": 6.666666666666666,
+      "baseline_upper": 6.666666666666666,
+      "bootstrap_ci_count_high": 3.8918699186991867,
+      "bootstrap_ci_count_low": -1.6368257038469807,
+      "bootstrap_ci_rate_high": 0.19459349593495937,
+      "bootstrap_ci_rate_low": -0.08184128519234904,
+      "bootstrap_ci_upper_count_high": 3.8918699186991867,
+      "bootstrap_ci_upper_count_low": -1.6368257038469807,
+      "bootstrap_ci_upper_rate_high": 0.19459349593495937,
+      "bootstrap_ci_upper_rate_low": -0.08184128519234904,
+      "budget_proposed": 20,
+      "config": "M0",
+      "diff_count": 1.1594202898550732,
+      "diff_rate": 0.05797101449275366,
+      "diff_upper_count": 1.1594202898550732,
+      "first_run": 5,
+      "history_discoveries": 7.826086956521739,
+      "history_upper": 7.826086956521739,
+      "pool": "first100",
+      "repeat_run": 6,
+      "scenario_id": "GEN_M0_first100",
+      "sensitivity": "primary"
+    },
+    {
+      "baseline": "recent_pair",
+      "baseline_discoveries": 6.956521739130435,
+      "baseline_upper": 6.956521739130435,
+      "bootstrap_ci_count_high": 3.909507563423224,
+      "bootstrap_ci_count_low": -1.8181818181818183,
+      "bootstrap_ci_rate_high": 0.1954753781711612,
+      "bootstrap_ci_rate_low": -0.09090909090909094,
+      "bootstrap_ci_upper_count_high": 3.909507563423224,
+      "bootstrap_ci_upper_count_low": -1.8181818181818183,
+      "bootstrap_ci_upper_rate_high": 0.1954753781711612,
+      "bootstrap_ci_upper_rate_low": -0.09090909090909094,
+      "budget_proposed": 20,
+      "config": "M0",
+      "diff_count": 0.8695652173913047,
+      "diff_rate": 0.043478260869565244,
+      "diff_upper_count": 0.8695652173913047,
+      "first_run": 5,
+      "history_discoveries": 7.826086956521739,
+      "history_upper": 7.826086956521739,
+      "pool": "first100",
+      "repeat_run": 6,
+      "scenario_id": "GEN_M0_first100",
+      "sensitivity": "primary"
+    },
+    {
+      "baseline": "uniform",
+      "baseline_discoveries": 5.0,
+      "baseline_upper": 5.0,
+      "bootstrap_ci_count_high": 4.932600680657963,
+      "bootstrap_ci_count_low": 0.9690909090909083,
+      "bootstrap_ci_rate_high": 0.2466300340328981,
+      "bootstrap_ci_rate_low": 0.04845454545454539,
+      "bootstrap_ci_upper_count_high": 4.932600680657963,
+      "bootstrap_ci_upper_count_low": 0.9690909090909083,
+      "bootstrap_ci_upper_rate_high": 0.2466300340328981,
+      "bootstrap_ci_upper_rate_low": 0.04845454545454539,
+      "budget_proposed": 20,
+      "config": "M0",
+      "diff_count": 2.8260869565217392,
+      "diff_rate": 0.14130434782608697,
+      "diff_upper_count": 2.8260869565217392,
+      "first_run": 5,
+      "history_discoveries": 7.826086956521739,
+      "history_upper": 7.826086956521739,
+      "pool": "first100",
+      "repeat_run": 6,
+      "scenario_id": "GEN_M0_first100",
+      "sensitivity": "primary"
+    }
+  ],
+  "primary_policy_metrics": {
+    "first_result": {
+      "all_observed_disagreements": 25,
+      "budget_allocated": 20,
+      "budget_proposed": 20,
+      "config": "M0",
+      "discoveries": 6.666666666666666,
+      "discoveries_per_allocated": 0.3333333333333333,
+      "eligible_pool": 100,
+      "first_pass_selected": 0.0,
+      "first_run": 5,
+      "hist_mixed_selected": 11.11111111111111,
+      "history_runs": "0-1-2-3-4",
+      "missing_repeat_selected": 0.0,
+      "policy": "first_result",
+      "pool": "first100",
+      "repeat_run": 6,
+      "scenario_id": "GEN_M0_first100",
+      "sensitivity": "primary",
+      "share_of_observed_disagreements": 0.26666666666666666,
+      "upper_bound_count": 6.666666666666666,
+      "upper_bound_rate": 0.3333333333333333
+    },
+    "historical_mixing": {
+      "all_observed_disagreements": 25,
+      "budget_allocated": 20,
+      "budget_proposed": 20,
+      "config": "M0",
+      "discoveries": 7.826086956521739,
+      "discoveries_per_allocated": 0.391304347826087,
+      "eligible_pool": 100,
+      "first_pass_selected": 9.130434782608695,
+      "first_run": 5,
+      "hist_mixed_selected": 20.0,
+      "history_runs": "0-1-2-3-4",
+      "missing_repeat_selected": 0.0,
+      "policy": "historical_mixing",
+      "pool": "first100",
+      "repeat_run": 6,
+      "scenario_id": "GEN_M0_first100",
+      "sensitivity": "primary",
+      "share_of_observed_disagreements": 0.3130434782608696,
+      "upper_bound_count": 7.826086956521739,
+      "upper_bound_rate": 0.391304347826087
+    },
+    "recent_pair": {
+      "all_observed_disagreements": 25,
+      "budget_allocated": 20,
+      "budget_proposed": 20,
+      "config": "M0",
+      "discoveries": 6.956521739130435,
+      "discoveries_per_allocated": 0.34782608695652173,
+      "eligible_pool": 100,
+      "first_pass_selected": 8.695652173913043,
+      "first_run": 5,
+      "hist_mixed_selected": 20.0,
+      "history_runs": "0-1-2-3-4",
+      "missing_repeat_selected": 0.0,
+      "policy": "recent_pair",
+      "pool": "first100",
+      "repeat_run": 6,
+      "scenario_id": "GEN_M0_first100",
+      "sensitivity": "primary",
+      "share_of_observed_disagreements": 0.2782608695652174,
+      "upper_bound_count": 6.956521739130435,
+      "upper_bound_rate": 0.34782608695652173
+    },
+    "uniform": {
+      "all_observed_disagreements": 25,
+      "budget_allocated": 20,
+      "budget_proposed": 20,
+      "config": "M0",
+      "discoveries": 5.0,
+      "discoveries_per_allocated": 0.25,
+      "eligible_pool": 100,
+      "first_pass_selected": 11.0,
+      "first_run": 5,
+      "hist_mixed_selected": 9.200000000000001,
+      "history_runs": "0-1-2-3-4",
+      "missing_repeat_selected": 0.0,
+      "policy": "uniform",
+      "pool": "first100",
+      "repeat_run": 6,
+      "scenario_id": "GEN_M0_first100",
+      "sensitivity": "primary",
+      "share_of_observed_disagreements": 0.2,
+      "upper_bound_count": 5.0,
+      "upper_bound_rate": 0.25
+    }
+  },
+  "primary_scenario": "GEN_M0_first100",
+  "seeds": {
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 20261223,
+    "tie_orderings": 1000,
+    "tie_seed": 421
+  }
+}

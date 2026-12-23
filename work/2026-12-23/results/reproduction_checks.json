@@ -1,0 +1,65 @@
+{
+  "byrun_files": 60,
+  "frozen_ids_match": true,
+  "frozen_sha256": "499f3a42bd2324c722a87161d9ea06cf5dcdfb0f45fb67683a0c659331d8ad7b",
+  "missingness_rows": 18,
+  "public_Mzero_Mdefault_match": true,
+  "repeat_checks": {
+    "M0_first100_mixed_transition": {
+      "both": 33,
+      "complete_case_both": 28,
+      "complete_case_first_mixed_total": 39,
+      "complete_case_first_only": 11,
+      "complete_case_n": 89,
+      "complete_case_neither": 34,
+      "complete_case_second_given_first": "28/39",
+      "complete_case_second_given_first_not": "16/50",
+      "complete_case_second_only": 16,
+      "first_mixed_total": 46,
+      "first_only": 13,
+      "neither": 37,
+      "second_mixed_given_first_mixed": "33/46",
+      "second_mixed_given_first_not": "17/54",
+      "second_only": 17
+    },
+    "M0_first100_runs0-4_PF_pairs": [
+      212,
+      938
+    ],
+    "M0_first100_runs0-4_mixed": 46,
+    "M0_first100_runs0-4_pairs": [
+      236,
+      996
+    ],
+    "M0_first100_runs0-9_pairs": [
+      1086,
+      4491
+    ],
+    "M0_first100_runs5-9_mixed": 50,
+    "M0_first100_runs5-9_pairs": [
+      246,
+      1000
+    ],
+    "M0_other245_runs0-4_pairs": [
+      206,
+      2450
+    ],
+    "M0_other245_runs0-9_pairs": [
+      994,
+      11025
+    ],
+    "M0_vs_M6_first100_runs0-9_pairs": [
+      2442,
+      9990
+    ]
+  },
+  "replay_dated_100_history": {
+    "hits": 202,
+    "losses": 300,
+    "micro": 0.6733333333333333,
+    "novel_hits": 0
+  },
+  "rows": 345,
+  "source_and_byrun_consistent": true,
+  "sources_rows": 60
+}
