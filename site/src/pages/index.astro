@@ -3,166 +3,175 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout>
-  <div class="page">
-    <div class="wrap">
-      <header class="page-header">
-        <p class="page-kicker">Aperture</p>
-        <h1>Compatibility infrastructure for AI agents</h1>
-        <p class="page-description">
-          Aperture is building ways for engineering teams to catch AI integration failures across
-          models, SDKs and gateways before they reach production.
-        </p>
-        <div class="page-meta">
-          <span class="Label Label--attention">
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-topline">
+        <span class="hero-brand">Aperture</span>
+        <span class="hero-role">Compatibility infrastructure</span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1>Compatibility infrastructure for AI agents.</h1>
+        </div>
+        <div class="hero-side">
+          <p class="hero-lede">
+            <span class="hero-lede-strong">Aperture is in research and early development.</span>
+            We are building ways for engineering teams to catch AI integration failures across
+            models, SDKs and gateways before they reach production.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a class="Button Button--primary" href="https://github.com/RavaniRoshan/agent-eval-audit">
+            Read the research
+          </a>
+          <a class="Button" href="#concept">Explore the concept</a>
+          <span class="Label Label--neutral">
             <span class="status-dot" aria-hidden="true"></span>
             Coming soon
           </span>
-          <span class="Label Label--neutral">Research preview</span>
-          <span class="meta-text">Early development</span>
         </div>
-      </header>
-
-      <div class="page-grid">
-        <div class="page-main">
-          <section aria-labelledby="preview-title">
-            <div class="section-title">
-              <h2 id="preview-title">Concept preview</h2>
-              <span class="muted">Illustrative stages, not product results</span>
-            </div>
-            <div class="Box">
-              <div class="Box-header">
-                <p class="Box-title">Before a release</p>
-                <span class="Label Label--neutral">Coming soon</span>
-              </div>
-              <div style="overflow-x: auto;">
-                <table class="Table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Check</th>
-                      <th scope="col">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <span class="check-name">Protocol &amp; streaming</span>
-                        <span class="check-detail">Responses and SSE events arrive in the expected shape.</span>
-                      </td>
-                      <td><span class="Label Label--neutral">Mapped</span></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <span class="check-name">Tool-call identity</span>
-                        <span class="check-detail">One logical call keeps its name, ID and complete arguments.</span>
-                      </td>
-                      <td><span class="Label Label--accent">In research</span></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <span class="check-name">Parallel calls &amp; ordering</span>
-                        <span class="check-detail">Concurrent tool calls remain distinct and ordered.</span>
-                      </td>
-                      <td><span class="Label Label--accent">In research</span></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <span class="check-name">Multi-turn continuation</span>
-                        <span class="check-detail">The next request still works after a tool result.</span>
-                      </td>
-                      <td><span class="Label Label--accent">In research</span></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <span class="check-name">Release recommendation</span>
-                        <span class="check-detail">Keep, hold or mark a route unverified before shipping.</span>
-                      </td>
-                      <td><span class="Label Label--attention">Coming soon</span></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="Box-footer">
-                A successful response is not a working agent.
-              </div>
-            </div>
-          </section>
-
-          <section id="research" aria-labelledby="research-title" style="margin-top: 32px;">
-            <div class="section-title">
-              <h2 id="research-title">What we are investigating</h2>
-            </div>
-            <ul class="feature-list">
-              <li>
-                <span class="feature-index">01 / Routing</span>
-                <div class="feature-copy">
-                  <h3>Model and provider compatibility</h3>
-                  <p>Different providers can expose different streaming shapes, reasoning fields and finish reasons for the same logical request.</p>
-                </div>
-              </li>
-              <li>
-                <span class="feature-index">02 / Streaming</span>
-                <div class="feature-copy">
-                  <h3>Tool-call integrity</h3>
-                  <p>Arguments, names and call identities arrive in fragments. A parser must preserve one logical call without rejecting valid intermediate chunks.</p>
-                </div>
-              </li>
-              <li>
-                <span class="feature-index">03 / Continuation</span>
-                <div class="feature-copy">
-                  <h3>The next request matters</h3>
-                  <p>A first turn can succeed and still leave state that breaks the second request after a tool result. A basic text check can stay green while the agent loop fails.</p>
-                </div>
-              </li>
-            </ul>
-          </section>
-        </div>
-
-        <aside class="page-aside" aria-label="Project details">
-          <section class="Box" aria-labelledby="status-title">
-            <div class="Box-header">
-              <p class="Box-title" id="status-title">Status</p>
-            </div>
-            <div class="Box-body">
-              <dl class="detail-list">
-                <div>
-                  <dt>Product</dt>
-                  <dd><span class="Label Label--attention">Coming soon</span></dd>
-                </div>
-                <div>
-                  <dt>Stage</dt>
-                  <dd>Research preview</dd>
-                </div>
-                <div>
-                  <dt>Focus</dt>
-                  <dd>AI agent compatibility</dd>
-                </div>
-              </dl>
-            </div>
-          </section>
-
-          <section class="Box" aria-labelledby="public-research-title">
-            <div class="Box-header">
-              <p class="Box-title" id="public-research-title">Public research</p>
-            </div>
-            <div class="Box-body">
-              <p class="muted-copy">
-                Our first study on historical evaluation instability was a qualified negative result.
-                Its method, data notes and limitations are public.
-              </p>
-              <div class="link-row">
-                <a class="Button Button--primary" href="https://github.com/RavaniRoshan/agent-eval-audit">
-                  Read the research
-                </a>
-              </div>
-              <div class="link-row">
-                <a href="https://github.com/RavaniRoshan/agent-eval-audit/blob/main/research/FINAL_REPORT.md">Final report</a>
-                <span class="meta-text">·</span>
-                <a href="https://github.com/RavaniRoshan/agent-eval-audit/blob/main/REPRODUCIBILITY.md">Reproducibility</a>
-              </div>
-            </div>
-          </section>
-        </aside>
       </div>
-    </div>
+
+      <div class="status-bar" role="status" aria-label="Aperture status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-bar-text">Compatibility checks for AI agents</span>
+        <span class="status-bar-meta">Coming soon</span>
+      </div>
+    </header>
+
+    <section class="section" id="concept" aria-labelledby="concept-title">
+      <div class="section-rule" aria-hidden="true"></div>
+      <div class="section-head">
+        <p class="section-eyebrow">Concept preview</p>
+        <h2 id="concept-title">What must still work before a release?</h2>
+        <p class="section-lede">
+          A successful response is not a working agent. Aperture is researching how to make the
+          path from a streamed tool call to the next request visible before users discover a
+          failure.
+        </p>
+      </div>
+
+      <div class="Box Box--feature">
+        <div class="Box-header">
+          <p class="Box-title">Before a release</p>
+          <span class="Label Label--attention">Coming soon</span>
+        </div>
+        <div class="table-scroll">
+          <table class="Table">
+            <thead>
+              <tr>
+                <th scope="col">Check</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="check-name">Protocol &amp; streaming</span>
+                  <span class="check-detail">Responses and SSE events arrive in the expected shape.</span>
+                </td>
+                <td><span class="Label Label--neutral">Mapped</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="check-name">Tool-call identity</span>
+                  <span class="check-detail">One logical call keeps its name, ID and complete arguments.</span>
+                </td>
+                <td><span class="Label Label--accent">In research</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="check-name">Parallel calls &amp; ordering</span>
+                  <span class="check-detail">Concurrent tool calls remain distinct and ordered.</span>
+                </td>
+                <td><span class="Label Label--accent">In research</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="check-name">Multi-turn continuation</span>
+                  <span class="check-detail">The next request still works after a tool result.</span>
+                </td>
+                <td><span class="Label Label--accent">In research</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="check-name">Release recommendation</span>
+                  <span class="check-detail">Keep, hold or mark a route unverified before shipping.</span>
+                </td>
+                <td><span class="Label Label--attention">Coming soon</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="Box-footer">
+          Illustrative concept stages. Not live product results.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="section-rule" aria-hidden="true"></div>
+      <div class="section-head">
+        <p class="section-eyebrow">Research</p>
+        <h2 id="research-title">Method and limits, published.</h2>
+        <p class="section-lede">
+          Our first study on historical evaluation instability was a qualified negative result.
+          The method, data notes, reproducibility guide and limitations are available in the
+          public repository.
+        </p>
+      </div>
+
+      <div class="research-grid">
+        <article class="card">
+          <p class="card-eyebrow">Published study</p>
+          <h3>Historical evaluation instability</h3>
+          <p>
+            345 baseline-success tasks, six configuration labels, ten repeated runs each and
+            20,700 aligned outcome cells. On 100 frozen tasks, 63 mixed between pass and
+            failure/empty with no version change.
+          </p>
+          <a class="ui-link" href="https://github.com/RavaniRoshan/agent-eval-audit/blob/main/research/FINAL_REPORT.md">
+            Read the final report →
+          </a>
+        </article>
+        <article class="card">
+          <p class="card-eyebrow">Current question</p>
+          <h3>Which integration will break?</h3>
+          <p>
+            When a model, SDK, gateway or provider changes, can a team detect that an AI agent's
+            tool loop will fail before the release reaches users? We are validating this problem
+            with gateway and agent teams.
+          </p>
+          <a class="ui-link" href="https://github.com/RavaniRoshan/agent-eval-audit">
+            View the repository →
+          </a>
+        </article>
+      </div>
+
+      <ul class="focus-list" aria-label="Research focus">
+        <li>
+          <span class="focus-index">01</span>
+          <div>
+            <h3>Model and provider compatibility</h3>
+            <p>Different providers can expose different streaming shapes, reasoning fields and finish reasons for the same logical request.</p>
+          </div>
+        </li>
+        <li>
+          <span class="focus-index">02</span>
+          <div>
+            <h3>Tool-call integrity</h3>
+            <p>Arguments, names and call identities arrive in fragments. A parser must preserve one logical call without rejecting valid intermediate chunks.</p>
+          </div>
+        </li>
+        <li>
+          <span class="focus-index">03</span>
+          <div>
+            <h3>The next request matters</h3>
+            <p>A first turn can succeed and still leave state that breaks the second request after a tool result. A basic text check can stay green while the agent loop fails.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
   </div>
 </BaseLayout>
