@@ -139,7 +139,7 @@ See [LIMITATIONS.md](LIMITATIONS.md) for the full list.
 
 ## Supporting evidence
 
-- [Final research report](research/FINAL_REPORT.md) and [figures](research/figures/)
+- [Final research report](research/FINAL_REPORT.md), [LaTeX research paper (PDF)](research/paper/main.pdf) and [figures](research/figures/)
 - [Reproducibility guide](REPRODUCIBILITY.md) and [limitations](LIMITATIONS.md)
 - [December 23 decision memo](work/2026-12-23/MEMO.md), [protocol](work/2026-12-23/PROTOCOL.md), [reproduction log](work/2026-12-23/REPRODUCTION.md)
 - [Machine-readable results](work/2026-12-23/results/) including `policy_comparison.csv`, `paired_differences.csv` and `persistence_primary.csv`

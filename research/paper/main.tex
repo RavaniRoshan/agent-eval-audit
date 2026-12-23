@@ -1,0 +1,400 @@
+% Historical evaluation instability and equal-budget repeat allocation
+% Project Aperture final research report (LaTeX version)
+% Build with: tectonic main.tex  (or pdflatex main.tex twice)
+% Figures are vector PDFs converted from ../figures/*.svg.
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{url}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{1em}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Historical Evaluation Instability and Equal-Budget Repeat Allocation: A Retrospective Negative Result},
+  pdfauthor={Roshan Ravani},
+  pdfsubject={Project Aperture final research report},
+  pdfkeywords={agent evaluation, evaluation noise, repeat allocation, reproducibility, negative result}
+}
+
+\setlist[itemize]{leftmargin=1.4em,itemsep=0.25em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=0.25em,topsep=0.35em}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{Historical Evaluation Instability and Equal-Budget Repeat Allocation}\\[0.35em]
+\large A Retrospective Negative Result}
+\author{Roshan Ravani\\[0.2em]\normalsize Project Aperture}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Agent evaluations consume inference, sandbox and engineering resources, so teams often cannot repeat every case. Two questions were investigated. First, can historical failure patterns predict future agent regressions? That hypothesis was withdrawn after an unchanged-agent control showed substantial outcome disagreement with no software version change: on 100 frozen tasks, 63 changed between pass and failure/empty across ten repeated runs. Second, does historical task-level instability help allocate a limited repeat budget better than simpler selection rules? Using 345 baseline-success tasks, six configuration labels, ten repeated runs each and 20,700 aligned outcome cells, historical mixing achieved 7.83 expected disagreements at the primary budget of 20 repeats, compared with 6.67 for selecting on the current first result, 6.96 for the two most recent runs, and 5.00 for uniform selection. The paired difference versus first-result was $+1.16$ with a descriptive 95\% bootstrap interval $[-1.64, 3.89]$, and $+0.87$ $[-1.82, 3.91]$ versus the recent pair. Instability is persistent (33/46 previously mixed tasks were mixed again versus 17/54 others), but its marginal selection value over cheap current information is small, uncertain and configuration-dependent. The pre-specified decision rule was not met. The appropriate decision is to close product investment, preserve the research artifact, and reopen only with new prospective evidence.
+\end{abstract}
+
+\noindent\textbf{Keywords:} agent evaluation; evaluation noise; repeat allocation; reproducibility; negative result.
+
+\noindent\textbf{Status:} retrospective research artifact; no product development recommended; no peer review is claimed.\footnote{Public artifact: \url{https://github.com/RavaniRoshan/agent-eval-audit}, commit \texttt{5181782}. The companion Markdown report is \texttt{research/FINAL\_REPORT.md}.}
+
+\section{Research motivation}
+
+Evaluation suites are repeated, yet the same task can pass on one run and fail on another while the agent and configuration are unchanged. If a team can afford only a fraction of a full repeat pass, it must choose which cases to repeat. A selector that identifies likely outcome disagreements could improve coverage per unit of evaluation spend. The project originated from a stronger claim: that failure histories in older submissions could predict which tasks would regress under a new model or software version. That claim was withdrawn after a noise control. This report evaluates the narrower, decision-relevant question of repeat-budget allocation.
+
+The records do not contain a controlled price for one additional run. The analysis therefore compares expected disagreements and yield per allocated repeat. It does not estimate monetary savings, incident costs or return on investment.
+
+\section{Research questions}
+
+\begin{enumerate}[label=\textbf{RQ\arabic*.}]
+  \item \textbf{(Withdrawn)} Do historical failure patterns predict future agent regressions?
+  \item \textbf{(Primary)} Given one current result per case and a fixed budget of extra repeats, does selecting tasks with mixed historical outcomes yield more outcome disagreements than selecting failed cases, recent disagreements, or uniformly?
+  \item Is task-level instability persistent across disjoint blocks of repeated runs?
+  \item Does any observed allocation advantage generalise across available model families, configuration labels, pools, temporal splits and missingness conventions?
+\end{enumerate}
+
+\section{Prior work}
+
+The repeated-run records come from \emph{On Randomness in Agentic Evals} by Bjarni Haukur Bjarnason, Andr\'e Silva and Martin Monperrus (ASSERT, KTH), which reports nondeterminism in agentic software engineering evaluations~\cite{bjarnason2025randomness}. The derived dataset is the pinned \path{ASSERT-KTH/agentic-evals-artifacts} commit \texttt{a6c22e2a\allowbreak 32d4a326\allowbreak e486fb9f\allowbreak 0ce1e11a\allowbreak 7a9a5c74}, distributed under CC BY 4.0~\cite{assertkth2025artifacts,ccby4}. The historical replay uses SWE-bench Verified submissions from the \texttt{SWE-bench/experiments} repository pinned at \texttt{40f164d5\allowbreak b8f1d249\allowbreak bf95a6df\allowbreak 8b74b577\allowbreak fd8e519d}~\cite{swebench2024experiments}. Public notes on the limits of SWE-bench Verified~\cite{openai2025swebench} motivate treating observed failures as observations rather than confirmed defects. No peer review of this report is claimed.
+
+\section{Data provenance}
+
+Two data structures are used.
+
+\paragraph{Historical replay.}
+From the eight pinned SWE-bench Verified submissions (one baseline, three older history submissions, four targets), the 345 cases resolved on the baseline were retained. The frozen 100 were ranked by descending number of unresolved runs in the three older files, with ties broken by ascending SHA-256 of \texttt{aperture1/} followed by the case ID; the other 245 form the comparison pool. The frozen list SHA-256 (UTF-8 IDs each followed by LF) is \texttt{499f3a42\allowbreak bd2324c7\allowbreak 22a87161\allowbreak d9ea06cf\allowbreak 5dcdfb0f\allowbreak 45fb6768\allowbreak 3a0c6593\allowbreak 31d8ad7b}. Summing baseline-success losses in the targets gives 300 loss observations; the frozen 100 cover 202 and miss 98. On the 65 losses whose task had no earlier recorded failure, the frozen list covers 0. Details and source URLs are in \path{data/README.md} and \path{work/2026-12-23/reproduction/replay/method.md}; the replay is regenerated from 13 bundled raw files.
+
+\paragraph{Repeated runs.}
+The derived matrix \texttt{data/repeats/observations.csv} has 345 rows and six ten-character outcome strings (\texttt{M0}, \texttt{M6}, \texttt{Q0}, \texttt{Q6}, \texttt{D0}, \texttt{D6}), giving 20,700 cells. \texttt{sources.csv} has 60 rows, one per run, and \texttt{by-run/} has 60 transformed 500-task summaries. Codes are \texttt{P} (resolved), \texttt{F} (unresolved), \texttt{E} (empty patch) and \texttt{X} (evaluation error). The 345 IDs match the baseline-success subset; the frozen 100 IDs match \texttt{data/frozen.txt}. The public two-setting \texttt{data/observations.csv} (\texttt{Mzero}/\texttt{Mdefault}) maps to \texttt{M0}/\texttt{M6}; all published M0/M6 pair counts match. The six labels span three model families: Devstral-2 (\texttt{M0}, \texttt{M6}), Qwen3-32B (\texttt{Q0}, \texttt{Q6}) and DeepSWE-Preview (\texttt{D0}, \texttt{D6}). Suffixes are source-directory labels: \texttt{0} is the temperature-zero directory and \texttt{6} is a historical shorthand, not a numeric temperature; one \texttt{D6} path contains a temperature label that could be misread. Run indexes do not establish chronological order or matched random seeds.
+
+\section{Experimental design}
+
+\begin{itemize}
+  \item \textbf{Task pool:} 345 baseline successes; primary pool is the frozen 100; comparison pools are the other 245 and the combined 345.
+  \item \textbf{Configurations:} six source-directory labels. Primary configuration is \texttt{M0} (nano-agent with Devstral-2 at temperature zero).
+  \item \textbf{Repeat structure:} ten runs per task, indexed 0--9. Primary history is runs 0--4; the given first result is run 5; the repeat outcome is run 6; the primary budget is 20 repeats. Temporal sensitivities use first/repeat 7/8 and 8/9. Persistence compares mixed status in runs 0--4 versus runs 5--9.
+  \item \textbf{Outcome convention:} \texttt{F} and \texttt{E} count as unsuccessful; pairs containing \texttt{X} are excluded; \texttt{X} is missing. An \texttt{E}-as-missing sensitivity is reported for the primary M0 comparison. Missing repeat grades are charged to the budget and bounded in the policy table.
+  \item \textbf{Policies at identical budget:} historical mixing (tasks with both a pass and a failure/empty in the history, ranked ahead of the rest), first-result failure (run-5 failures first), recent pair (opposite grades in runs 3--4 first), and uniform selection. Ties are resolved by exact expectation across tie orderings, with 1,000 seeded orderings (seed 421) as a robustness check.
+  \item \textbf{Primary outcome:} expected number of run-5/run-6 outcome disagreements among the selected repeats. Secondary metrics are yield per allocated repeat, share of all observed disagreements in the pool, repeats spent on first-run passes, missing-repeat bounds, and---secondary to expected values---realized counterexample sets.
+\end{itemize}
+
+The protocol is in \texttt{work/2026-12-23/PROTOCOL.md}. It was written after both five-run blocks had been inspected; the study is retrospective.
+
+\section{Selection methodology and historical replay}
+
+The historical selection was designed before the repeated-run outcomes were inspected. Figure~\ref{fig:replay} compares coverage: across 300 observed pass-to-fail losses, the frozen 100 surfaced 202 (67.3\%) and missed 98. For the 65 losses on previously stable tasks, coverage was 0. This is a coverage table, not a regression-prevention claim: the replay records observed grade changes, not verified software defects.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_historical_coverage.pdf}
+  \caption{Historical coverage versus missed pass-to-fail observations across the dated comparisons.}
+  \label{fig:replay}
+\end{figure}
+
+\section{Unchanged-agent noise control}
+
+The noise control asks how often outcomes disagree with no software version change. On the frozen 100 under M0, 46 tasks had both a pass and a failure/empty in runs 0--4, 50 did so in runs 5--9, and 63 did so across all ten runs. Paired disagreement counts were 236/996 (23.69\%) in runs 0--4, 246/1,000 (24.60\%) in runs 5--9, and 1,086/4,491 (24.18\%) across all ten. Comparing M0 with M6 across all ten runs produced 2,442/9,990 disagreements (24.44\%); changing this setting added less than one percentage point relative to all ten temperature-zero runs. On the other 245 baseline successes, disagreement was lower but present: 206/2,450 (8.41\%) in runs 0--4 and 994/11,025 (9.02\%) across all ten. These pair counts share tasks and runs and are not independent trials. The frozen group was selected for a different failure history, and the model was chosen after inspecting aggregate pass rates, so this control is exploratory.
+
+This result withdrew RQ1: 63 of 100 tasks changed outcome without a version change, so an observed grade change cannot be treated as a confirmed regression and the historical regression-prediction claim was not supported. Figure~\ref{fig:noise} shows the disagreement rates.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_noise_control.pdf}
+  \caption{Outcome disagreement rates in the unchanged-agent control.}
+  \label{fig:noise}
+\end{figure}
+
+\section{Persistence of instability}
+
+If instability were transient noise, historical mixing could not help future repeats. It is persistent in these records. On the M0 frozen 100, 33 of 46 tasks mixed in runs 0--4 were mixed again in runs 5--9 (71.7\%), versus 17 of 54 tasks not mixed in the first block (31.5\%), a risk difference of $+40.3$ percentage points with descriptive 95\% interval $[21.8, 58.5]$. Excluding every task with any \texttt{E} or \texttt{X} across its ten cells leaves 89 tasks and gives 28/39 (71.8\%) versus 16/50 (32.0\%), risk difference $+39.8$ pp $[20.2, 58.9]$.
+
+Persistence is positive across all six configuration labels on the frozen 100, though Q0's first-block mixed count is only 9 (Table~\ref{tab:persistence}).
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \caption{Persistence of task-level mixing between runs 0--4 and runs 5--9 on the frozen 100.}
+  \label{tab:persistence}
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Label & Mixed block 1 & Mixed block 2 & Mixed again if mixed & Mixed if not mixed & Risk difference [95\% interval] \\
+    \midrule
+    M0 & 46 & 50 & 33/46 = 71.7\% & 17/54 = 31.5\% & $+40.3$ pp $[21.8, 58.5]$ \\
+    M6 & 51 & 46 & 35/51 = 68.6\% & 11/49 = 22.4\% & $+46.2$ pp $[29.1, 62.6]$ \\
+    Q0 & 9  & 12 & 7/9 = 77.8\%   & 5/91 = 5.5\%   & $+72.3$ pp $[41.1, 96.8]$ \\
+    Q6 & 15 & 11 & 6/15 = 40.0\%  & 5/85 = 5.9\%   & $+34.1$ pp $[8.2, 61.6]$ \\
+    D0 & 23 & 23 & 14/23 = 60.9\% & 9/77 = 11.7\%  & $+49.2$ pp $[27.6, 71.2]$ \\
+    D6 & 30 & 43 & 22/30 = 73.3\% & 21/70 = 30.0\% & $+43.3$ pp $[23.2, 62.1]$ \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize Source: \path{work/2026-12-23/results/persistence_primary.csv} and \path{persistence_complete_case.csv}. Intervals use 2,000 task bootstrap resamples with seed 20261223. Because both blocks had been inspected, this is not prospective confirmation.
+\end{table}
+
+Figure~\ref{fig:persistence} plots the transition.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_persistence.pdf}
+  \caption{Persistence of task-level mixing between two five-run blocks.}
+  \label{fig:persistence}
+\end{figure}
+
+\section{Equal-budget comparisons}
+
+\subsection{Primary comparison}
+
+M0, frozen 100, history 0--4, first result 5, repeat 6, budget 20. All 100 tasks are eligible; 25 observed disagreements exist in the pool; no run-6 grade is missing. Table~\ref{tab:primary} shows the expected disagreements and yields at the same budget.
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Primary equal-budget comparison: M0, frozen 100, budget 20.}
+  \label{tab:primary}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Policy & \shortstack[r]{Expected\\disagreements} & \shortstack[r]{Yield per\\repeat} & \shortstack[r]{Share of 25\\observed} & \shortstack[r]{Repeats on\\first-run passes} \\
+    \midrule
+    Historical mixing & 7.8260869565 & 39.1\% & 31.3\% & 9.13 / 20 \\
+    First-result failure & 6.6666666667 & 33.3\% & 26.7\% & 0 / 20 \\
+    Recent pair (runs 3--4) & 6.9565217391 & 34.8\% & 27.8\% & 8.70 / 20 \\
+    Uniform & 5.0000000000 & 25.0\% & 20.0\% & 11.00 / 20 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize Source: \path{work/2026-12-23/results/policy_comparison.csv} (rows \path{GEN_M0_first100}, primary, budget 20).
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_equal_budget.pdf}
+  \caption{Expected disagreements at equal budget across the four policies.}
+  \label{fig:equal-budget}
+\end{figure}
+
+\subsection{Statistical methodology and paired uncertainty}
+
+Paired differences use 2,000 whole-task bootstrap resamples with seed 20261223, preserving paired outcomes across policies. Intervals are descriptive percentile intervals and are not corrected for multiplicity (Table~\ref{tab:paired}).
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Primary paired differences versus each baseline.}
+  \label{tab:paired}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Comparison & Count difference & Count 95\% interval & Rate difference & Rate 95\% interval \\
+    \midrule
+    Historical $-$ first-result & $+1.1594202899$ & $[-1.6368, 3.8919]$ & $+5.8$ pp & $[-8.2, 19.5]$ pp \\
+    Historical $-$ recent pair  & $+0.8695652174$ & $[-1.8182, 3.9095]$ & $+4.3$ pp & $[-9.1, 19.5]$ pp \\
+    Historical $-$ uniform      & $+2.8260869565$ & $[0.9691, 4.9326]$  & $+14.1$ pp & $[4.9, 24.7]$ pp \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize Source: \texttt{work/2026-12-23/results/paired\_differences.csv} and \texttt{decision\_summary.json}. Only the comparison with uniform selection excludes zero; uniform is the weakest baseline.
+\end{table}
+
+Figure~\ref{fig:paired} displays the intervals. Only the comparison with uniform selection excludes zero.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_paired_intervals.pdf}
+  \caption{Primary paired count differences with descriptive bootstrap intervals.}
+  \label{fig:paired}
+\end{figure}
+
+\subsection{Budget sweep and alternative pools}
+
+On the frozen 100, expected disagreements at budgets 10, 20 and 40 were: historical 3.913, 7.826, 15.652; first-result 3.333, 6.667, 13.333; recent pair 3.478, 6.957, 11.803; uniform 2.500, 5.000, 10.000. At budget 40 historical mixing has already spent 18.3 of 40 repeats on first-run passes, and its yield stays at 39.1\% until its 46-task mixed stratum is exhausted.
+
+At the 20\% budget ($\lfloor 0.20 \times n \rfloor$), Table~\ref{tab:pools} gives the pool comparison. On the other 245 and combined pools the point estimate favours historical mixing, and paired intervals versus recent pair and uniform exclude zero; the interval versus first-result still includes zero on both pools. The other-245 result spends 37.8 of 49 repeats on first-run passes.
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \caption{Expected disagreements at the 20\% budget across pools.}
+  \label{tab:pools}
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    Pool & Eligible & Observed disagreements & Budget & Historical & First-result & Recent pair & Uniform \\
+    \midrule
+    Frozen 100  & 100 & 25 & 20 & 7.83  & 6.67  & 6.96  & 5.00 \\
+    Other 245   & 245 & 17 & 49 & 12.12 & 7.46  & 6.50  & 3.40 \\
+    Combined 345 & 345 & 42 & 69 & 23.00 & 21.37 & 15.42 & 8.40 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize Source: \path{work/2026-12-23/results/policy_comparison.csv}.
+\end{table}
+
+\subsection{Realized counterexamples}
+
+Expected values average over ties. The realized task-level summary (\path{counterexample_summary.csv}) records direct disagreements at the 20\% budgets. In the primary M0 frozen-100 comparison, historical mixing missed 5 disagreement tasks selected by first-result, 0 selected by recent pair, and 7 selected by uniform; it selected 8 disagreement tasks missed by first-result, 10 missed by recent pair, and 0 missed by uniform. Thus the selection differences are bidirectional at task level, not a uniform improvement. Figure~\ref{fig:reversals} shows configuration-specific reversals.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_reversals.pdf}
+  \caption{Cases where a simpler rule beats historical mixing at equal budget.}
+  \label{fig:reversals}
+\end{figure}
+
+\section{Generalization across model families and configurations}
+
+Table~\ref{tab:generalization} reports frozen-100 results at budget 20 using each label's own histories 0--4, first result 5 and repeat 6.
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Frozen-100 equal-budget results across the six configuration labels.}
+  \label{tab:generalization}
+  \begin{tabular}{@{}lrrrrl l@{}}
+    \toprule
+    Label & Historical & First-result & Recent pair & Uniform & $\Delta$ vs first [95\% interval] & $\Delta$ vs recent [95\% interval] \\
+    \midrule
+    M0 & 7.83 & 6.67 & 6.96 & 5.00 & $+1.16$ $[-1.64, 3.89]$ & $+0.87$ $[-1.82, 3.91]$ \\
+    M6 & 7.84 & 7.55 & 6.92 & 5.20 & $+0.30$ $[-1.90, 2.53]$ & $+0.92$ $[-1.63, 3.44]$ \\
+    Q0 & 4.24 & 0.65 & 1.05 & 1.20 & $+3.60$ $[0.65, 7.78]$  & $+3.19$ $[0.73, 6.81]$ \\
+    Q6 & 1.18 & 0.82 & 0.52 & 0.80 & $+0.35$ $[-0.86, 2.22]$ & $+0.65$ $[-0.40, 2.55]$ \\
+    D0 & 8.70 & 1.82 & 6.01 & 3.00 & $+6.88$ $[3.12, 10.59]$ & $+2.68$ $[-0.39, 5.80]$ \\
+    D6 & 6.67 & 3.86 & 7.07 & 4.85 & $+2.81$ $[-0.50, 6.05]$ & $-0.40$ $[-2.77, 2.27]$ \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize Counts are expected disagreements out of 25 (M0), 26 (M6), 6 (Q0), 4 (Q6), 15 (D0) and 24 (D6); D6 has 99 eligible tasks because one run-5 grade is missing. Source: \path{work/2026-12-23/results/policy_comparison.csv} and \texttt{paired\_differences.csv}.
+\end{table}
+
+Q0 and D0 have few eligible observed disagreements, so their large relative gains have wide intervals. Direct reversals occur across pools and configurations: M6 all 345 (first-result 28.36 vs historical 20.91), M6 other 245 (10.64 vs 10.03), D0 other 245 (recent pair 20.28 vs 19.88), D0 all 345 (recent pair 29.00 vs 28.35), D6 frozen 100 (recent pair 7.07 vs 6.67), and runs 7/8 frozen 100 (recent pair 7.83 vs 6.96). The advantage is not consistent across the available model families and settings.
+
+\section{Temporal, missingness and tie sensitivity}
+
+\begin{itemize}
+  \item \textbf{Runs 7/8:} historical 6.96, first-result 6.67, recent pair 7.83, uniform 4.60; historical minus recent pair $-0.87$ $[-3.48, 1.84]$, a point reversal.
+  \item \textbf{Runs 8/9:} historical 7.83, first-result 5.64, recent pair 6.09, uniform 5.60; differences vs first $+2.19$ $[-0.67, 5.00]$, recent $+1.74$ $[-1.01, 4.54]$, uniform $+2.23$ $[0.40, 4.18]$.
+  \item \textbf{All five history grades required:} 99 eligible; historical 7.83, first-result 6.82, recent pair 6.96, uniform 5.05; difference vs first $+1.01$ $[-1.65, 3.55]$.
+  \item \textbf{Empty patches treated as missing (M0 frozen 100):} 97 eligible and 23 observed disagreements; historical 7.14, first-result 6.67, recent pair 5.71, uniform 4.74; difference vs first $+0.48$ $[-2.27, 3.39]$, vs recent $+1.43$ $[-1.19, 4.42]$.
+  \item \textbf{Missingness:} \texttt{E}/\texttt{X} cells are 2.7\% of M0 frozen-100 cells (26 E, 1 X), 0.2\% of M0 other-245 cells (4 E, 0 X), 14.5\% of Q0 frozen-100 cells (145 E, 0 X), 29.8\% of D0 frozen-100 cells (297 E, 1 X), and 8.0\% of D6 other-245 cells (180 E, 16 X). Results for Q0/D0/D6 are shaped by empty-patch treatment. Q6 is the only configuration with nontrivial run-6 missingness at 20\% budgets; lower and upper bounds are recorded in \texttt{policy\_comparison.csv}.
+  \item \textbf{Tie robustness:} across 144 policy rows, the mean over 1,000 seeded tie orderings was within 0.103 disagreements of the exact expectation; the largest difference was 0.10303 for D6 frozen 100, budget 40, uniform. Exact expectations are primary; a single realized tie order can differ more.
+\end{itemize}
+
+\section{Selection bias and stratified risk}
+
+Selection effects vary by configuration. On M0, the included 345 have a run-5/run-6 disagreement rate of 42/345 = 12.2\% versus 22/155 = 14.2\% among the excluded 155. Within the included group, the frozen 100 rate is 25\% versus 6.9\% in the other 245. On Q0 the rates are 6\% frozen, 16.8\% other 245, and 4.5\% excluded; on D0 they are 15\% frozen, 24.1\% other 245, and 4.5\% excluded. The comparator pool is therefore not uniformly more or less stable, and the frozen list's selection interacts with configuration.
+
+Stratified risk explains much of the historical signal. Among M0 frozen-100 tasks that failed run 5, the run-6 disagreement rate was 10/25 = 40\% for historically mixed tasks versus 5/20 = 25\% for others ($+15$ pp). Among run-5 passes it was 8/21 = 38.1\% versus 2/34 = 5.9\% ($+32$ pp). Both strata favour historical mixing, consistent with it capturing task-level failure propensity. D6 frozen 100 shows almost no stratification among run-5 failures: 20\% versus 19\% ($+1$ pp). Full tables are in \texttt{selection\_bias.csv} and \texttt{stratified\_risk.csv}.
+
+\section{Strongest competing explanation}
+
+Task-level difficulty or failure-propensity heterogeneity already visible in the current result or the recent pair is the strongest alternative to a unique ``instability'' signal. Cases that fail often are more likely to have mixed historical outcomes and more likely to disagree between two runs. A rule using only the current first grade achieves 6.67 expected disagreements with no historical overhead, 85\% of the historical 7.83; the two most recent runs achieve 6.96. Historical mixing requires five prior runs whose cost is excluded and spends 9.13 of 20 repeats on cases that passed run 5. The persistence tables show instability is real; the selection experiment shows that its marginal selectivity over simpler current proxies is small, uncertain and configuration-dependent. A secondary explanation is the binary outcome definition: treating empty patches as failures inflates mixing in Q0/D0/D6 and contributes to their apparent historical gains.
+
+\section{Threats to validity}
+
+\begin{itemize}
+  \item \textbf{Retrospective and inspected blocks.} Both repeat blocks were already inspected; the protocol is retrospective. No prospective holdout exists.
+  \item \textbf{Single benchmark family and convenience pool.} The 345 tasks are SWE-bench Verified baseline successes, not a random or representative sample.
+  \item \textbf{Correlated observations.} Tasks and runs are shared across configurations and comparisons; bootstrap intervals resample whole tasks but cannot remove cross-configuration dependence. Configuration-specific intervals are exploratory.
+  \item \textbf{Cost exclusion.} Historical mixing consumes five prior runs not charged to the budget; the comparison is generous to it.
+  \item \textbf{Missingness and encoding.} \texttt{E} is treated as failure and \texttt{X} as missing in the primary analysis; Q0 and D0 have large empty-patch fractions. Q0/D0/other-245 pools have few disagreements.
+  \item \textbf{Multiple comparisons.} Many configurations, pools, budgets and sensitivities are reported without multiplicity correction.
+  \item \textbf{Expected versus realized.} Exact expectations average tie orderings; a realized allocation under one tie order can yield different task sets.
+  \item \textbf{No causal or economic inference.} No claim is made that failures are bugs, that omissions cause incidents, or that savings are realised.
+\end{itemize}
+
+\section{Operational implications and economic limitations}
+
+If a team has one current result per case and a small repeat budget, the cheapest defensible rule in these data is to repeat failing cases first; recent disagreement adds a small increment. Historical mixing offers no reliably large gain over those rules and requires retaining five historical runs. The audit utility (\texttt{audit.py}) can list failed cases outside a selected smoke list and validate inputs, but cannot establish why a failure occurred, whether the quick suite passed, or that an omission caused an incident.
+
+No monetary claim is made. The repeated-run records contain no controlled cost of an additional run. The historical replay dataset includes recorded submission costs for its own study, but those costs are not used to price repeats here. Any ROI or production-readiness statement would require controlled cost data and prospective operational evidence that this study does not have.
+
+\section{Negative findings and research decision}
+
+\begin{enumerate}
+  \item The original regression-prediction hypothesis is unsupported: unchanged-agent runs produce many outcome changes, and the frozen 100 covered 0 of 65 previously stable losses.
+  \item Historical mixing does not reliably beat first-result or recent-pair selection. Its primary paired intervals include zero, and direct reversals appear across model families and pools.
+  \item Its only zero-excluding primary advantage is against uniform selection, the weakest baseline.
+  \item Persistence of instability does not translate into a large or consistent allocation advantage.
+  \item Historical mixing's apparent advantage is concentrated in pools with few disagreements and high empty-patch rates (Q0, D0), where conclusions are fragile.
+  \item No product development, further paid experiments or independent replication is justified by these records.
+\end{enumerate}
+
+The pre-specified decision rule is not met. The product investment decision is \textbf{CLOSE}, with reopening conditional on genuinely new prospective evidence from independent teams.
+
+\section{Reproduction}
+
+From the repository root, \texttt{python3 reproduce.py} verifies 96 input files, regenerates the 13 result files under \texttt{work/2026-12-23/results/} byte-identically to the recorded hashes, regenerates six deterministic SVG figures, reproduces the bundled historical replay from 13 pinned raw files without network access, and runs \texttt{research/verify\_release.py}. Individual commands and expected hashes are in \texttt{REPRODUCIBILITY.md}; limitations are expanded in \texttt{LIMITATIONS.md}; the decision memo is in \texttt{work/2026-12-23/MEMO.md}. The public artifact contains all inputs, scripts, results, figures and verification checks needed to reproduce the reported findings offline.
+
+\section{Conclusion}
+
+Historical evaluation instability is real and persistent in these records, but it is not a sufficiently strong or general repeat-allocation signal to justify further investment. The simplest rules using the current result or recent pair capture most of the benefit at lower historical cost, and several model-family/pool comparisons reverse. The pre-specified decision rule is not met. The research artifact is preserved and the product investment decision is \textbf{CLOSE}, with reopening conditional on genuinely new prospective evidence from independent teams.
+
+\begin{thebibliography}{9}
+  \raggedright
+  \bibitem{bjarnason2025randomness}
+  Bjarni Haukur Bjarnason, Andr\'e Silva and Martin Monperrus.
+  \emph{On Randomness in Agentic Evals}. ASSERT, KTH.
+  \url{https://openreview.net/pdf?id=UFukKhqCpr}.
+
+  \bibitem{assertkth2025artifacts}
+  ASSERT-KTH. \texttt{agentic-evals-artifacts}, commit
+  \texttt{a6c22e2a\allowbreak 32d4a326\allowbreak e486fb9f\allowbreak 0ce1e11a\allowbreak 7a9a5c74}.
+  \url{https://huggingface.co/datasets/ASSERT-KTH/agentic-evals-artifacts/tree/a6c22e2a32d4a326e486fb9f0ce1e11a7a9a5c74}
+  (CC BY 4.0).
+
+  \bibitem{swebench2024experiments}
+  SWE-bench. \texttt{experiments}, commit
+  \texttt{40f164d5\allowbreak b8f1d249\allowbreak bf95a6df\allowbreak 8b74b577\allowbreak fd8e519d}, \texttt{evaluation/verified}.
+  \url{https://github.com/SWE-bench/experiments/tree/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified}.
+
+  \bibitem{openai2025swebench}
+  OpenAI. ``Why we no longer evaluate SWE-bench Verified.''
+  \url{https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/}.
+
+  \bibitem{ccby4}
+  Creative Commons Attribution 4.0 International.
+  \url{https://creativecommons.org/licenses/by/4.0/}.
+\end{thebibliography}
+
+\appendix
+\section{Traceability of numerical claims}
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \caption{Sources for the numerical claims in this report.}
+  \label{tab:traceability}
+  \begin{tabular}{@{}L{0.30\textwidth}L{0.64\textwidth}@{}}
+    \toprule
+    Claim & Source \\
+    \midrule
+    Input hashes, 96 files & \path{work/2026-12-23/INPUTS.sha256}; \path{research/verify_release.py} \\
+    345/100/245 tasks, 60 sources, 20,700 cells, frozen hash & \path{data/frozen.txt}, \path{data/repeats/observations.csv}, \path{sources.csv}, \path{by-run/*.json}, \path{work/2026-12-23/results/reproduction_checks.json} \\
+    202/300 and 0/65 replay coverage & \path{work/2026-12-23/reproduction/replay/summary.csv}, \path{result.txt}, \path{research/verify_release.py} \\
+    Noise-control pair counts and mixed counts & \path{data/observations.csv}, \path{data/repeats/observations.csv}, \path{reproduction_checks.json}, \path{research/verify_release.py} \\
+    Persistence counts and intervals & \path{work/2026-12-23/results/persistence_primary.csv}, \path{persistence_complete_case.csv} \\
+    Policy expectations, budgets, pools & \path{work/2026-12-23/results/policy_comparison.csv} \\
+    Paired differences and bootstrap intervals & \path{work/2026-12-23/results/paired_differences.csv}, \path{decision_summary.json} \\
+    Counterexample counts and reversals & \path{work/2026-12-23/results/counterexamples_primary.csv}, \path{counterexample_summary.csv} \\
+    Missingness, selection bias, stratification & \path{work/2026-12-23/results/missingness_by_block.csv}, \path{selection_bias.csv}, \path{stratified_risk.csv} \\
+    Tie robustness & \path{work/2026-12-23/results/tie_sensitivity.csv} \\
+    Result-file hashes & \path{work/2026-12-23/results_checksums_run1.txt}, \path{results_checksums_run2.txt} \\
+    Figure hashes & \path{research/figures/SHA256SUMS.txt} \\
+    Audit example behavior & \path{audit.py}, \path{example/}, \path{research/verify_release.py} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\end{document}

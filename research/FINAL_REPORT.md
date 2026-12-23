@@ -2,7 +2,8 @@
 
 **Project Aperture final research report**  
 Date: 23 December 2026  
-Status: retrospective research artifact; negative finding; no product development recommended
+Status: retrospective research artifact; negative finding; no product development recommended  
+LaTeX version: [paper/main.pdf](paper/main.pdf) ([source](paper/main.tex))
 
 ## Abstract
 
