@@ -1,0 +1,65 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Aperture — Compatibility infrastructure for AI agents',
+  description = 'Aperture is building compatibility checks for AI agents across models, SDKs and gateways. Coming soon.',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f7f7f4" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="canonical" href={Astro.url} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={base} aria-label="Aperture home">
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="21" stroke="#f54e00" stroke-width="3"></circle>
+            <path d="M32 10 47 38H17L32 10Z" fill="#f54e00"></path>
+            <path d="M32 54 17 26h30L32 54Z" fill="#26251e" fill-opacity=".18"></path>
+          </svg>
+          <span>Aperture</span>
+          <span class="brand-sub">Research preview</span>
+        </a>
+        <nav class="header-nav" aria-label="Primary">
+          <a href="#research">Research</a>
+          <a class="pill" href="https://github.com/RavaniRoshan/agent-eval-audit">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p class="footer-note">
+          Aperture is in research and early development. Nothing here is a customer claim or an offer for sale.
+        </p>
+        <div class="footer-links">
+          <a href="https://github.com/RavaniRoshan/agent-eval-audit">GitHub</a>
+          <span>© 2026 Aperture</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

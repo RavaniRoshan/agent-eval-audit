@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Aperture / Compatibility infrastructure</p>
+        <h1>Compatibility infrastructure for AI agents<span class="accent">.</span></h1>
+        <p class="lede">
+          Aperture is building ways for engineering teams to catch AI integration failures across
+          models, SDKs and gateways before they reach production.
+        </p>
+        <div class="status-row">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text">Coming soon</span>
+        </div>
+        <p class="hero-note">
+          Research preview. The first public Aperture study is available in the repository.
+        </p>
+      </div>
+
+      <aside class="concept-card" aria-label="Aperture concept preview">
+        <div class="concept-head">
+          <span>Concept preview</span>
+          <span>No. 01</span>
+        </div>
+        <p class="concept-title">What must still work before a release?</p>
+        <p class="concept-sub">
+          A pre-release view of the paths an agent depends on, from streamed tool call to the next request.
+        </p>
+        <div class="stage-list">
+          <div class="stage">
+            <span class="stage-dot" style="background: #9fbbe0"></span>
+            <span class="stage-label">Protocol &amp; streaming</span>
+            <span class="stage-status">Mapped</span>
+          </div>
+          <div class="stage">
+            <span class="stage-dot" style="background: #c0a8dd"></span>
+            <span class="stage-label">Tool call identity</span>
+            <span class="stage-status">In research</span>
+          </div>
+          <div class="stage">
+            <span class="stage-dot" style="background: #9fc9a2"></span>
+            <span class="stage-label">Parallel calls &amp; ordering</span>
+            <span class="stage-status">In research</span>
+          </div>
+          <div class="stage">
+            <span class="stage-dot" style="background: #dfa88f"></span>
+            <span class="stage-label">Multi-turn continuation</span>
+            <span class="stage-status">In research</span>
+          </div>
+          <div class="stage">
+            <span class="stage-dot" style="background: #c08532"></span>
+            <span class="stage-label">Release recommendation</span>
+            <span class="stage-status">Coming soon</span>
+          </div>
+        </div>
+        <p class="concept-foot">Research preview · Not a live product result</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="research">
+    <div class="wrap">
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow">What we're investigating</p>
+          <h2>A successful response is not a working agent.</h2>
+        </div>
+        <p>
+          Tool calls cross model providers, SDK adapters and gateways. A response can look healthy at
+          the transport layer while tool arguments, call identity or the next turn is wrong. Aperture is
+          researching how to make those failures visible before a release reaches users.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="feature">
+          <span class="feature-num">01 / ROUTING</span>
+          <h3>Model and provider compatibility</h3>
+          <p>
+            Different providers can expose different streaming shapes, reasoning fields and
+            finish reasons for the same logical request.
+          </p>
+        </article>
+        <article class="feature">
+          <span class="feature-num">02 / STREAMING</span>
+          <h3>Tool-call integrity</h3>
+          <p>
+            Arguments, names and call identities arrive in fragments. A parser must preserve one
+            logical call without rejecting valid intermediate chunks.
+          </p>
+        </article>
+        <article class="feature">
+          <span class="feature-num">03 / CONTINUATION</span>
+          <h3>The next request matters</h3>
+          <p>
+            A first turn can succeed and still leave state that breaks the second request after a
+            tool result. A basic text check can stay green while the agent loop fails.
+          </p>
+        </article>
+      </div>
+
+      <div class="research-strip">
+        <p>
+          <strong>We publish the method and the limits.</strong> Our first study on historical
+          evaluation instability was a qualified negative result. It is available with data notes,
+          limitations and a reproducibility guide.
+        </p>
+        <a class="link-arrow" href="https://github.com/RavaniRoshan/agent-eval-audit">
+          Read the research ↗
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
