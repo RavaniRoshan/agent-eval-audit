@@ -16,14 +16,24 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-BASE = HERE.parents[1]  # .../Aperture-Codex
-APIC = BASE.parent
-OBS_PATH = BASE / "repeats" / "observations.csv"
-SOURCES_PATH = BASE / "repeats" / "sources.csv"
-BYRUN_DIR = BASE / "repeats" / "by-run"
-PUBLIC_DATA = APIC / "agent-eval-audit" / "agent-eval-audit" / "data"
-REPLAY_SUMMARY = BASE / "replay" / "summary.csv"
+ROOT = HERE.parents[1]  # repository root
+DATA_DIR = ROOT / "data"
+REPEATS_DIR = DATA_DIR / "repeats"
+OBS_PATH = REPEATS_DIR / "observations.csv"
+SOURCES_PATH = REPEATS_DIR / "sources.csv"
+BYRUN_DIR = REPEATS_DIR / "by-run"
+PUBLIC_DATA = DATA_DIR
+REPLAY_SUMMARY = HERE / "reproduction" / "replay" / "summary.csv"
 OUT = HERE / "results"
+
+REQUIRED_INPUTS = (
+    OBS_PATH,
+    SOURCES_PATH,
+    BYRUN_DIR,
+    PUBLIC_DATA / "frozen.txt",
+    PUBLIC_DATA / "observations.csv",
+    REPLAY_SUMMARY,
+)
 
 CONFIGS = ["M0", "M6", "Q0", "Q6", "D0", "D6"]
 POLICIES = ["historical_mixing", "first_result", "recent_pair", "uniform"]
@@ -56,6 +66,23 @@ def write_json(path: Path, obj) -> None:
     path.write_text(json.dumps(obj, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
+def check_inputs() -> None:
+    missing = []
+    for path in REQUIRED_INPUTS:
+        if not path.exists():
+            try:
+                label = str(path.relative_to(ROOT))
+            except ValueError:
+                label = str(path)
+            missing.append(label)
+    if missing:
+        raise SystemExit(
+            "Missing required input(s):\n  "
+            + "\n  ".join(missing)
+            + "\nUse a complete checkout of the public research release; see REPRODUCIBILITY.md."
+        )
+
+
 def read_rows() -> list[dict]:
     with OBS_PATH.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
@@ -82,7 +109,7 @@ def mixed(grades: str, e_missing: bool = False) -> bool:
 
 def pair_counts(subset: list[dict], column: str, start: int, end: int,
                 valid: str = "PFE", changed: bool = False) -> tuple[int, int, int, int]:
-    """Match verify.py's pair calculations for one column or a cross-setting pair."""
+    """Match the published pair calculations for one column or a cross-setting pair."""
     mixed_n = flips = total = directed = 0
     for row in subset:
         x = row[column][start:end]
@@ -108,27 +135,23 @@ def reproduction_checks(rows: list[dict]) -> dict:
     assert all(len(r[c]) == 10 and set(r[c]) <= set("PFEX") for r in rows for c in CONFIGS)
 
     frozen_path = PUBLIC_DATA / "frozen.txt"
-    if frozen_path.exists():
-        frozen_bytes = frozen_path.read_bytes()
-        result["frozen_sha256"] = hashlib.sha256(frozen_bytes).hexdigest()
-        assert result["frozen_sha256"] == "499f3a42bd2324c722a87161d9ea06cf5dcdfb0f45fb67683a0c659331d8ad7b"
-        frozen_ids = frozen_bytes.decode("utf-8").splitlines()
-        assert frozen_ids == [r["task"] for r in rows[:100]]
-        result["frozen_ids_match"] = True
-    else:
-        result["frozen_ids_match"] = None
+    frozen_bytes = frozen_path.read_bytes()
+    result["frozen_sha256"] = hashlib.sha256(frozen_bytes).hexdigest()
+    assert result["frozen_sha256"] == "499f3a42bd2324c722a87161d9ea06cf5dcdfb0f45fb67683a0c659331d8ad7b"
+    frozen_ids = frozen_bytes.decode("utf-8").splitlines()
+    assert frozen_ids == [r["task"] for r in rows[:100]]
+    result["frozen_ids_match"] = True
 
     public_obs = PUBLIC_DATA / "observations.csv"
-    if public_obs.exists():
-        with public_obs.open(newline="", encoding="utf-8") as handle:
-            pub = list(csv.DictReader(handle))
-        assert len(pub) == 345
-        match = all(
-            p["task"] == r["task"] and p["Mzero"] == r["M0"] and p["Mdefault"] == r["M6"]
-            for p, r in zip(pub, rows)
-        )
-        assert match
-        result["public_Mzero_Mdefault_match"] = True
+    with public_obs.open(newline="", encoding="utf-8") as handle:
+        pub = list(csv.DictReader(handle))
+    assert len(pub) == 345
+    match = all(
+        p["task"] == r["task"] and p["Mzero"] == r["M0"] and p["Mdefault"] == r["M6"]
+        for p, r in zip(pub, rows)
+    )
+    assert match
+    result["public_Mzero_Mdefault_match"] = True
 
     with SOURCES_PATH.open(newline="", encoding="utf-8") as handle:
         sources = list(csv.DictReader(handle))
@@ -225,17 +248,21 @@ def reproduction_checks(rows: list[dict]) -> dict:
     }
     result["repeat_checks"] = checks
 
-    if REPLAY_SUMMARY.exists():
-        with REPLAY_SUMMARY.open(newline="", encoding="utf-8") as handle:
-            summary = list(csv.DictReader(handle))
-        for row in summary:
-            if row["group"] == "dated" and int(row["n"]) == 100 and row["policy"] == "history":
-                result["replay_dated_100_history"] = {
-                    "losses": int(row["losses"]), "hits": int(row["hits"]),
-                    "micro": float(row["micro"]), "novel_hits": int(row["novel_hits"]),
-                }
-                assert int(row["losses"]) == 300 and int(row["hits"]) == 202
-                break
+    replay_found = False
+    with REPLAY_SUMMARY.open(newline="", encoding="utf-8") as handle:
+        summary = list(csv.DictReader(handle))
+    for row in summary:
+        if row["group"] == "dated" and int(row["n"]) == 100 and row["policy"] == "history":
+            result["replay_dated_100_history"] = {
+                "losses": int(row["losses"]), "hits": int(row["hits"]),
+                "micro": float(row["micro"]), "novel_hits": int(row["novel_hits"]),
+            }
+            assert int(row["losses"]) == 300 and int(row["hits"]) == 202
+            assert int(row["novel_hits"]) == 0
+            assert abs(float(row["micro"]) - 202 / 300) < 1e-12
+            replay_found = True
+            break
+    assert replay_found, "expected dated n=100 history row not found in replay summary"
 
     missing_rows = []
     for cfg in CONFIGS:
@@ -839,6 +866,7 @@ def counterexamples(scenarios: list[dict], rows: list[dict]) -> tuple[list[dict]
 
 
 def main() -> None:
+    check_inputs()
     OUT.mkdir(parents=True, exist_ok=True)
     rows = read_rows()
     checks = reproduction_checks(rows)

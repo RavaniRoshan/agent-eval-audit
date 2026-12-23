@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use or refer to this research artifact, please cite it using this metadata."
+title: "Project Aperture: historical evaluation instability and repeat allocation"
+abstract: >-
+  A retrospective research artifact examining whether historical task-level
+  instability helps allocate a limited evaluation repeat budget better than
+  simpler selection rules. The repository contains the protocol, datasets,
+  analysis scripts, machine-readable results, figures and verification checks.
+  It records a qualified negative result and does not claim production readiness.
+type: software
+authors:
+  - family-names: "Ravani"
+    given-names: "Roshan"
+repository-code: "https://github.com/RavaniRoshan/agent-eval-audit"
+version: "1.0"
+date-released: "2026-12-23"
+keywords:
+  - evaluation
+  - agent evaluation
+  - reproducibility
+  - benchmark noise
+  - repeat allocation
+references:
+  - type: article
+    title: "On Randomness in Agentic Evals"
+    authors:
+      - family-names: "Bjarnason"
+        given-names: "Bjarni Haukur"
+      - family-names: "Silva"
+        given-names: "André"
+      - family-names: "Monperrus"
+        given-names: "Martin"
+    url: "https://openreview.net/pdf?id=UFukKhqCpr"
+    notes: "Source of the repeated-run records adapted under CC BY 4.0."
+  - type: dataset
+    title: "agentic-evals-artifacts"
+    authors:
+      - name: "ASSERT, KTH"
+    url: "https://huggingface.co/datasets/ASSERT-KTH/agentic-evals-artifacts/tree/a6c22e2a32d4a326e486fb9f0ce1e11a7a9a5c74"
+    license: "CC-BY-4.0"
+    notes: "Pinned commit a6c22e2a32d4a326e486fb9f0ce1e11a7a9a5c74."
+  - type: software
+    title: "SWE-bench experiments"
+    url: "https://github.com/SWE-bench/experiments/tree/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified"
+    notes: "Source of the historical replay records; pinned commit 40f164d5b8f1d249bf95a6df8b74b577fd8e519d."

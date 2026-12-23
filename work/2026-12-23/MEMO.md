@@ -111,10 +111,21 @@ If the field question is pursued separately, the handoff's existing field-valida
 
 ## Reproduction
 
-From `Aperture-Codex/`:
+From the repository root:
 
 ```sh
 python3 work/2026-12-23/analyze.py
+python3 research/make_figures.py
+python3 research/verify_release.py
 ```
 
-See `PROTOCOL.md`, `REPRODUCTION.md` and `results/` in this folder for definitions, checks, machine-readable tables and the clean-rerun hashes.
+Or run the single documented entry point:
+
+```sh
+python3 reproduce.py
+```
+
+The six-configuration inputs are under `data/repeats/`. See
+[`PROTOCOL.md`](PROTOCOL.md), [`REPRODUCTION.md`](REPRODUCTION.md),
+[`../../REPRODUCIBILITY.md`](../../REPRODUCIBILITY.md) and `results/` in this
+folder for definitions, checks, machine-readable tables and clean-rerun hashes.

@@ -6,14 +6,22 @@ Status: retrospective analysis of already-inspected records. Nothing in this
 analysis is a prospective holdout. The original regression-prediction claim
 remains withdrawn.
 
+> Public-release path note (2026-12-23): This protocol text is preserved from
+> the pre-analysis freeze with repository-relative input paths. In the public
+> release, the repeated-run inputs are under `data/repeats/`, the historical
+> replay copy is under `work/2026-12-23/reproduction/replay/`, and the
+> independent verification suite is `research/verify_release.py`; see
+> [`../../REPRODUCIBILITY.md`](../../REPRODUCIBILITY.md). No scientific
+> definition, scenario, metric or decision rule was changed.
+
 ## Inputs and preservation
 
-Primary input: `repeats/observations.csv` (345 baseline-success tasks, six
+Primary input: `data/repeats/observations.csv` (345 baseline-success tasks, six
 configuration columns, ten run grades each). Supporting inputs:
-`repeats/sources.csv`, `repeats/by-run/*.json`, `repeats/README.md`,
-`replay/`, the public audit checkout and `verify.py`. Input hashes are in
-`INPUTS.sha256`; the private package hashes are checked against
-`SHA256SUMS.txt`. No supplied file is modified.
+`data/repeats/sources.csv`, `data/repeats/by-run/*.json`,
+`data/repeats/README.md`, `work/2026-12-23/reproduction/replay/`, and the
+audit utility and example. Input hashes are in `INPUTS.sha256`. No supplied
+file is modified.
 
 ## Outcome and missingness definitions
 
@@ -107,10 +115,10 @@ they measure tie variation only, not sampling uncertainty.
 - Record task-level counterexamples where the historical-mixing policy misses a
   disagreement selected by a simpler policy, and conditions where policies tie
   or reverse.
-- Decision rule (from `RESEARCH.md`): recommend fresh independent replication
-  only if historical mixing improves the primary outcome over every simple
-  comparator and is reasonably consistent across configuration and missingness
-  checks. State disagreements and whether intervals include zero; say so if a
+- Decision rule (from the pre-analysis research protocol): recommend fresh
+  independent replication only if historical mixing improves the primary
+  outcome over every simple comparator and is reasonably consistent across
+  configuration and missingness checks. State disagreements and whether intervals include zero; say so if a
   cheaper rule performs similarly or the result is inconclusive, and name the
   smallest new evidence that could change the decision.
 

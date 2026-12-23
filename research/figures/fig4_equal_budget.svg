@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" role="img" aria-labelledby="title desc">
+<title id="title">Equal-budget repeat allocation on M0 frozen 100</title>
+<desc id="desc">At budget 20 expected disagreements are 7.83 for historical mixing, 6.67 for first-result, 6.96 for recent pair and 5.00 for uniform out of 25 observed in the pool. The line panel shows budgets 10, 20 and 40.</desc>
+<rect width="980" height="520" fill="#ffffff"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#111827}</style>
+<text x="30.0" y="36.0" font-size="20" font-weight="bold" text-anchor="start" fill="#111827">Equal-budget repeat allocation on M0 frozen 100 (primary budget = 20)</text>
+<text x="30.0" y="60.0" font-size="13" font-weight="normal" text-anchor="start" fill="#4b5563">Expected observed disagreements between runs 5 and 6; exact expectations within tie strata.</text>
+<line x1="190.0" y1="97.0" x2="190.0" y2="329.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="190.0" y="349.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">0</text>
+<line x1="262.0" y1="97.0" x2="262.0" y2="329.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="262.0" y="349.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">2</text>
+<line x1="334.0" y1="97.0" x2="334.0" y2="329.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="334.0" y="349.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">4</text>
+<line x1="406.0" y1="97.0" x2="406.0" y2="329.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="406.0" y="349.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">6</text>
+<line x1="478.0" y1="97.0" x2="478.0" y2="329.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="478.0" y="349.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">8</text>
+<line x1="550.0" y1="97.0" x2="550.0" y2="329.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="550.0" y="349.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">10</text>
+<text x="178.0" y="125.0" font-size="13" font-weight="normal" text-anchor="end" fill="#111827">Historical mixing</text>
+<rect x="190.0" y="109.0" width="281.7" height="26.0" fill="#1f4e79" rx="0"/>
+<text x="478.7" y="127.0" font-size="13" font-weight="bold" text-anchor="start" fill="#111827">7.83  (39.1% yield)</text>
+<text x="178.0" y="183.0" font-size="13" font-weight="normal" text-anchor="end" fill="#111827">First-result failure</text>
+<rect x="190.0" y="167.0" width="240.0" height="26.0" fill="#c55a11" rx="0"/>
+<text x="437.0" y="185.0" font-size="13" font-weight="bold" text-anchor="start" fill="#111827">6.67  (33.3% yield)</text>
+<text x="178.0" y="241.0" font-size="13" font-weight="normal" text-anchor="end" fill="#111827">Recent pair (runs 3-4)</text>
+<rect x="190.0" y="225.0" width="250.4" height="26.0" fill="#2e7d32" rx="0"/>
+<text x="447.4" y="243.0" font-size="13" font-weight="bold" text-anchor="start" fill="#111827">6.96  (34.8% yield)</text>
+<text x="178.0" y="299.0" font-size="13" font-weight="normal" text-anchor="end" fill="#111827">Uniform</text>
+<rect x="190.0" y="283.0" width="180.0" height="26.0" fill="#6b7280" rx="0"/>
+<text x="377.0" y="301.0" font-size="13" font-weight="bold" text-anchor="start" fill="#111827">5.00  (25.0% yield)</text>
+<text x="190.0" y="83.0" font-size="14" font-weight="bold" text-anchor="start" fill="#111827">Disagreements found at budget 20 (pool has 25)</text>
+<line x1="650.0" y1="350.0" x2="930.0" y2="350.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="642.0" y="354.0" font-size="11" font-weight="normal" text-anchor="end" fill="#4b5563">0</text>
+<line x1="650.0" y1="271.7" x2="930.0" y2="271.7" stroke="#d1d5db" stroke-width="1"/>
+<text x="642.0" y="275.7" font-size="11" font-weight="normal" text-anchor="end" fill="#4b5563">6</text>
+<line x1="650.0" y1="193.3" x2="930.0" y2="193.3" stroke="#d1d5db" stroke-width="1"/>
+<text x="642.0" y="197.3" font-size="11" font-weight="normal" text-anchor="end" fill="#4b5563">12</text>
+<line x1="650.0" y1="115.0" x2="930.0" y2="115.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="642.0" y="119.0" font-size="11" font-weight="normal" text-anchor="end" fill="#4b5563">18</text>
+<text x="650.0" y="370.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">10</text>
+<text x="790.0" y="370.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">20</text>
+<text x="930.0" y="370.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">40</text>
+<text x="790.0" y="390.0" font-size="12" font-weight="normal" text-anchor="middle" fill="#4b5563">Allocated repeats</text>
+<text x="650.0" y="93.0" font-size="14" font-weight="bold" text-anchor="start" fill="#111827">Budget sweep: expected discoveries</text>
+<polyline points="650.0,298.9 790.0,247.8 930.0,145.7" fill="none" stroke="#1f4e79" stroke-width="2.5"/>
+<circle cx="650.0" cy="298.9" r="4.0" fill="#1f4e79"/>
+<circle cx="790.0" cy="247.8" r="4.0" fill="#1f4e79"/>
+<circle cx="930.0" cy="145.7" r="4.0" fill="#1f4e79"/>
+<text x="650.0" y="390.0" font-size="12" font-weight="normal" text-anchor="start" fill="#1f4e79">— Historical mixing</text>
+<polyline points="650.0,306.5 790.0,263.0 930.0,175.9" fill="none" stroke="#c55a11" stroke-width="2.5"/>
+<circle cx="650.0" cy="306.5" r="4.0" fill="#c55a11"/>
+<circle cx="790.0" cy="263.0" r="4.0" fill="#c55a11"/>
+<circle cx="930.0" cy="175.9" r="4.0" fill="#c55a11"/>
+<text x="650.0" y="410.0" font-size="12" font-weight="normal" text-anchor="start" fill="#c55a11">— First-result failure</text>
+<polyline points="650.0,304.6 790.0,259.2 930.0,195.9" fill="none" stroke="#2e7d32" stroke-width="2.5"/>
+<circle cx="650.0" cy="304.6" r="4.0" fill="#2e7d32"/>
+<circle cx="790.0" cy="259.2" r="4.0" fill="#2e7d32"/>
+<circle cx="930.0" cy="195.9" r="4.0" fill="#2e7d32"/>
+<text x="650.0" y="430.0" font-size="12" font-weight="normal" text-anchor="start" fill="#2e7d32">— Recent pair (runs 3-4)</text>
+<polyline points="650.0,317.4 790.0,284.7 930.0,219.4" fill="none" stroke="#6b7280" stroke-width="2.5"/>
+<circle cx="650.0" cy="317.4" r="4.0" fill="#6b7280"/>
+<circle cx="790.0" cy="284.7" r="4.0" fill="#6b7280"/>
+<circle cx="930.0" cy="219.4" r="4.0" fill="#6b7280"/>
+<text x="650.0" y="450.0" font-size="12" font-weight="normal" text-anchor="start" fill="#6b7280">— Uniform</text>
+<text x="30.0" y="474.0" font-size="12" font-weight="normal" text-anchor="start" fill="#4b5563">Source: work/2026-12-23/results/policy_comparison.csv (GEN_M0_first100).</text>
+<text x="30.0" y="495.0" font-size="12" font-weight="normal" text-anchor="start" fill="#4b5563">Historical mixing uses five prior runs whose cost is excluded; recent pair uses two; first-result uses the given run 5.</text>
+</svg>

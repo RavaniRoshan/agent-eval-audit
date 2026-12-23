@@ -14,6 +14,10 @@ Each string gives runs 0 to 9 from left to right. Mzero is nano-agent with Devst
 
 The public data allow a check of task instability under another agent. They cannot isolate decoding noise, test nondeterminism, infrastructure or the cause of a particular failure. See also [known limits of Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/).
 
+## Full six-configuration inputs
+
+The December 23 equal-budget analysis uses a broader derived matrix with six configuration columns (`M0`, `M6`, `Q0`, `Q6`, `D0`, `D6`), 60 per-run source records and transformed 500-task summaries. These are in [`repeats/`](repeats/README.md) and come from the same pinned upstream dataset under CC BY 4.0; see [`repeats/ATTRIBUTION.md`](repeats/ATTRIBUTION.md). This two-setting CSV remains the earlier published control.
+
 ## Recovering the earlier list
 
 The [frozen 100](frozen.txt) are the original selection, before inspecting the public repeats. File SHA-256 including the final LF is `499f3a42bd2324c722a87161d9ea06cf5dcdfb0f45fb67683a0c659331d8ad7b`.
