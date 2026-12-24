@@ -1,0 +1,30 @@
+---
+import { FAQ_ITEMS } from '../data/faq';
+---
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="family-head">
+      <p class="section-eyebrow">Questions &amp; boundaries</p>
+      <h2 id="faq-title">Frequently asked questions.</h2>
+      <p class="section-lede family-lede">
+        What the published December 23 study establishes, what the compatibility preview does not
+        claim, and how to verify every figure locally.
+      </p>
+    </div>
+
+    <div class="Box faq-box">
+      {FAQ_ITEMS.map((item) => (
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span class="faq-question">{item.question}</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>{item.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

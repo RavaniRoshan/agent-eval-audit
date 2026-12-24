@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" role="img" aria-labelledby="title desc">
+<title id="title">Primary paired differences with descriptive bootstrap intervals</title>
+<desc id="desc">On M0 frozen 100 at budget 20, historical mixing minus first-result is plus 1.16 with interval minus 1.64 to 3.89; minus recent pair is plus 0.87 with interval minus 1.82 to 3.91; minus uniform is plus 2.83 with interval 0.97 to 4.93.</desc>
+<rect width="920" height="420" fill="#ffffff"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#111827}</style>
+<text x="30.0" y="36.0" font-size="20" font-weight="bold" text-anchor="start" fill="#111827">Primary paired differences: historical mixing minus simpler rules</text>
+<text x="30.0" y="60.0" font-size="13" font-weight="normal" text-anchor="start" fill="#4b5563">M0 frozen 100, budget 20; count difference, descriptive 95% paired-bootstrap interval (2,000 resamples).</text>
+<line x1="220.0" y1="100.0" x2="220.0" y2="340.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="220.0" y="366.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">-3</text>
+<line x1="288.9" y1="100.0" x2="288.9" y2="340.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="288.9" y="366.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">-2</text>
+<line x1="357.8" y1="100.0" x2="357.8" y2="340.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="357.8" y="366.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">-1</text>
+<line x1="426.7" y1="100.0" x2="426.7" y2="340.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="426.7" y="366.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">0</text>
+<line x1="495.6" y1="100.0" x2="495.6" y2="340.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="495.6" y="366.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">+1</text>
+<line x1="564.4" y1="100.0" x2="564.4" y2="340.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="564.4" y="366.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">+2</text>
+<line x1="633.3" y1="100.0" x2="633.3" y2="340.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="633.3" y="366.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">+3</text>
+<line x1="702.2" y1="100.0" x2="702.2" y2="340.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="702.2" y="366.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">+4</text>
+<line x1="771.1" y1="100.0" x2="771.1" y2="340.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="771.1" y="366.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">+5</text>
+<line x1="840.0" y1="100.0" x2="840.0" y2="340.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="840.0" y="366.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">+6</text>
+<line x1="426.7" y1="90.0" x2="426.7" y2="340.0" stroke="#111827" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="530.0" y="392.0" font-size="12" font-weight="normal" text-anchor="middle" fill="#4b5563">Count difference (historical minus comparator)</text>
+<text x="206.0" y="143.0" font-size="13" font-weight="normal" text-anchor="end" fill="#111827">vs First-result</text>
+<line x1="313.9" y1="138.0" x2="694.8" y2="138.0" stroke="#1f4e79" stroke-width="3"/>
+<line x1="313.9" y1="131.0" x2="313.9" y2="145.0" stroke="#1f4e79" stroke-width="2"/>
+<line x1="694.8" y1="131.0" x2="694.8" y2="145.0" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="506.5" cy="138.0" r="6.0" fill="#1f4e79"/>
+<text x="704.8" y="143.0" font-size="12" font-weight="bold" text-anchor="start" fill="#111827">+1.16  [-1.64, +3.89]</text>
+<text x="206.0" y="223.0" font-size="13" font-weight="normal" text-anchor="end" fill="#111827">vs Recent pair</text>
+<line x1="301.4" y1="218.0" x2="696.0" y2="218.0" stroke="#1f4e79" stroke-width="3"/>
+<line x1="301.4" y1="211.0" x2="301.4" y2="225.0" stroke="#1f4e79" stroke-width="2"/>
+<line x1="696.0" y1="211.0" x2="696.0" y2="225.0" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="486.6" cy="218.0" r="6.0" fill="#1f4e79"/>
+<text x="706.0" y="223.0" font-size="12" font-weight="bold" text-anchor="start" fill="#111827">+0.87  [-1.82, +3.91]</text>
+<text x="206.0" y="303.0" font-size="13" font-weight="normal" text-anchor="end" fill="#111827">vs Uniform</text>
+<line x1="493.4" y1="298.0" x2="766.5" y2="298.0" stroke="#1f4e79" stroke-width="3"/>
+<line x1="493.4" y1="291.0" x2="493.4" y2="305.0" stroke="#1f4e79" stroke-width="2"/>
+<line x1="766.5" y1="291.0" x2="766.5" y2="305.0" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="621.4" cy="298.0" r="6.0" fill="#1f4e79"/>
+<text x="776.5" y="303.0" font-size="12" font-weight="bold" text-anchor="start" fill="#111827">+2.83  [+0.97, +4.93]</text>
+<text x="30.0" y="370.0" font-size="12" font-weight="normal" text-anchor="start" fill="#4b5563">Source: work/2026-12-23/results/paired_differences.csv (GEN_M0_first100, budget 20).</text>
+<text x="30.0" y="391.0" font-size="12" font-weight="normal" text-anchor="start" fill="#4b5563">Intervals are descriptive and uncorrected for multiple comparisons; they describe sampling variability of these task records.</text>
+</svg>

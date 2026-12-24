@@ -1,0 +1,250 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  PAIRED_DIFFERENCES,
+  PERSISTENCE_ROWS,
+  POLICY_COMPARISON,
+  STUDY_FIGURES,
+  STUDY_METRICS,
+} from '../data/research';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="Published research — Aperture"
+  description="December 23, 2026 retrospective research report on historical evaluation instability and equal-budget repeat allocation across 345 tasks and 20,700 cells."
+  currentPath="research"
+>
+  <div class="wrap">
+    <header class="page-hero">
+      <div class="hero-topline">
+        <span class="hero-brand">Aperture</span>
+        <span class="hero-role">Published study · 23 December 2026</span>
+      </div>
+      <h1 class="page-h1">Historical evaluation instability and equal-budget repeat allocation.</h1>
+      <p class="page-lede">
+        A retrospective study across <span class="tabular-nums">345</span> baseline-success
+        SWE-bench Verified tasks, <span class="tabular-nums">6</span> configuration labels, and{' '}
+        <span class="tabular-nums">20,700</span> aligned outcome cells. Task-level instability is
+        real and persistent, but historical mixing does not show a large or consistent selection
+        advantage over the current first result or recent pair.
+      </p>
+    </header>
+
+    <section class="section section--compact" aria-labelledby="decision-title">
+      <div class="decision-box">
+        <div class="decision-box-head">
+          <h2 id="decision-title" style="margin: 0; font-size: 22px;">
+            Research decision: CLOSE repeat-allocation product development
+          </h2>
+          <span class="StatusPill StatusPill--hold">
+            <span aria-hidden="true">✕</span>
+            <span>Qualified negative</span>
+          </span>
+        </div>
+        <p>
+          The pre-specified decision rule required historical mixing to outperform every simple
+          comparator with paired bootstrap intervals excluding zero and consistency across
+          configurations. That rule was not met. The research artifact is preserved and reproducible
+          via <span class="mono">python3 reproduce.py</span> with no external dependencies.
+        </p>
+      </div>
+
+      <div class="study-strip" aria-label="Published study record counts">
+        {STUDY_METRICS.map((metric) => (
+          <div class="study-metric">
+            <span class="study-metric-value mono tabular-nums">{metric.value}</span>
+            <span class="study-metric-label">{metric.label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section section--compact" aria-labelledby="figures-title">
+      <div class="section-rule" aria-hidden="true"></div>
+      <div class="section-head">
+        <p class="section-eyebrow">Deterministic artifacts</p>
+        <h2 id="figures-title">All six published study figures.</h2>
+        <p class="section-lede">
+          Generated directly from recorded December 23 CSV tables and bundled historical replay files
+          by <span class="mono">research/make_figures.py</span>.
+        </p>
+      </div>
+
+      <div class="figures-grid">
+        {STUDY_FIGURES.map((fig) => (
+          <figure class="figure-card" id={fig.id}>
+            <div class="figure-frame">
+              <img
+                src={`${base}${fig.src}`}
+                width={fig.width}
+                height={fig.height}
+                alt={fig.alt}
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="figure-meta">
+              <span class="figure-number mono">{fig.number}</span>
+              <h3 class="figure-title">{fig.title}</h3>
+              <p class="figure-caption">{fig.caption}</p>
+              <span class="figure-source mono">Source: {fig.source}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="tables-title">
+      <div class="section-rule" aria-hidden="true"></div>
+      <div class="section-head">
+        <p class="section-eyebrow">Quantitative tables</p>
+        <h2 id="tables-title">Equal-budget comparison, uncertainty, and persistence.</h2>
+        <p class="section-lede">
+          Primary comparison uses <span class="mono">M0</span> (nano-agent with Devstral-2 at
+          temperature zero) on the frozen <span class="tabular-nums">100</span> pool: runs 0–4 as
+          history, run 5 as first result, run 6 as repeat, and budget{' '}
+          <span class="tabular-nums">20</span>.
+        </p>
+      </div>
+
+      <div class="tables-stack">
+        <div class="Box">
+          <div class="Box-header">
+            <div>
+              <p class="Box-title">Primary equal-budget policy comparison (M0, frozen 100)</p>
+              <p class="Box-subtitle mono">policy_comparison.csv · budget = 20 · 25 observed disagreements</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="DataTable">
+              <thead>
+                <tr>
+                  <th scope="col">Policy</th>
+                  <th scope="col" class="num">Expected disagreements</th>
+                  <th scope="col" class="num">Yield / repeat</th>
+                  <th scope="col" class="num">Share of 25</th>
+                  <th scope="col" class="num">Repeats on passes</th>
+                </tr>
+              </thead>
+              <tbody>
+                {POLICY_COMPARISON.map((row) => (
+                  <tr>
+                    <td class="strong">{row.policy}</td>
+                    <td class="num mono tabular-nums">{row.expectedDisagreements}</td>
+                    <td class="num mono tabular-nums">{row.yieldPerRepeat}</td>
+                    <td class="num mono tabular-nums">{row.shareOfObserved}</td>
+                    <td class="num mono tabular-nums">{row.repeatsOnPasses}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="Box">
+          <div class="Box-header">
+            <div>
+              <p class="Box-title">Paired differences (2,000 whole-task bootstrap resamples)</p>
+              <p class="Box-subtitle mono">paired_differences.csv · seed 20261223 · descriptive 95% intervals</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="DataTable">
+              <thead>
+                <tr>
+                  <th scope="col">Comparison</th>
+                  <th scope="col" class="num">Count diff</th>
+                  <th scope="col" class="num">Count 95% CI</th>
+                  <th scope="col" class="num">Rate diff</th>
+                  <th scope="col" class="num">Rate 95% CI</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PAIRED_DIFFERENCES.map((row) => (
+                  <tr>
+                    <td class="strong">{row.comparison}</td>
+                    <td class="num mono tabular-nums">{row.countDiff}</td>
+                    <td class="num mono tabular-nums">{row.countInterval}</td>
+                    <td class="num mono tabular-nums">{row.rateDiff}</td>
+                    <td class="num mono tabular-nums">{row.rateInterval}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="Box">
+          <div class="Box-header">
+            <div>
+              <p class="Box-title">Persistence across all six configuration labels (frozen 100)</p>
+              <p class="Box-subtitle mono">persistence_primary.csv · runs 0–4 vs runs 5–9</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="DataTable">
+              <thead>
+                <tr>
+                  <th scope="col">Label</th>
+                  <th scope="col" class="num">Mixed block 1</th>
+                  <th scope="col" class="num">Mixed block 2</th>
+                  <th scope="col" class="num">Again if mixed</th>
+                  <th scope="col" class="num">Second if not mixed</th>
+                  <th scope="col" class="num">Risk diff (95% CI)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PERSISTENCE_ROWS.map((row) => (
+                  <tr>
+                    <td class="strong mono">{row.label}</td>
+                    <td class="num mono tabular-nums">{row.firstMixed}</td>
+                    <td class="num mono tabular-nums">{row.secondMixed}</td>
+                    <td class="num mono tabular-nums">{row.againIfMixed}</td>
+                    <td class="num mono tabular-nums">{row.secondIfNotMixed}</td>
+                    <td class="num mono tabular-nums">{row.riskDiff}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="artifacts-title">
+      <div class="section-rule" aria-hidden="true"></div>
+      <div class="section-head">
+        <p class="section-eyebrow">Primary records</p>
+        <h2 id="artifacts-title">Verify or reproduce locally.</h2>
+      </div>
+      <div class="research-grid">
+        <article class="card">
+          <p class="card-eyebrow">Final report &amp; paper</p>
+          <h3>Full methodology and limitations</h3>
+          <p>
+            Read the complete December 23 report, threats to validity, and verification checksums in
+            the public GitHub repository.
+          </p>
+          <a
+            class="ui-link"
+            href="https://github.com/RavaniRoshan/agent-eval-audit/blob/main/research/FINAL_REPORT.md"
+          >
+            Read FINAL_REPORT.md <span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+        <article class="card">
+          <p class="card-eyebrow">Next direction</p>
+          <h3>Tool-loop compatibility preview</h3>
+          <p>
+            See how the lessons from single-turn evaluation instability inform Aperture's ongoing
+            multi-turn protocol compatibility research.
+          </p>
+          <a class="ui-link" href={`${base}concept/`}>
+            Inspect the 3 route presets <span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

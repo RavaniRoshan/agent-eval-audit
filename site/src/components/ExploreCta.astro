@@ -1,0 +1,39 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+
+<section class="section" aria-labelledby="explore-title">
+  <div class="wrap">
+    <div class="cta-stage">
+      <p class="section-eyebrow" style="margin-bottom: 10px;">Explore Aperture</p>
+      <h2 id="explore-title" class="cta-title">
+        Inspect the route traces or reproduce the full December 23 study.
+      </h2>
+      <p class="cta-lede">
+        Everything in the repository runs offline with Python 3.10+ and standard library only, or
+        browse the three protocol presets directly in the browser.
+      </p>
+      <div class="cta-actions">
+        <a class="Button Button--primary" href={`${base}concept/`}>
+          Explore route presets
+        </a>
+        <a class="Button" href={`${base}research/`}>
+          Read study &amp; 6 figures
+        </a>
+        <a class="Button" href="https://github.com/RavaniRoshan/agent-eval-audit">
+          View on GitHub
+        </a>
+      </div>
+      <div class="cta-cmd-wrap">
+        <code class="cta-cmd mono">python3 reproduce.py &amp;&amp; python3 audit.py example/smoke.txt example/full.json</code>
+        <button
+          class="copy-btn"
+          type="button"
+          data-copy-text="python3 reproduce.py && python3 audit.py example/smoke.txt example/full.json"
+        >
+          Copy command
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

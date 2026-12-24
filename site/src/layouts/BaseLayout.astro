@@ -1,14 +1,20 @@
 ---
 import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 
 interface Props {
   title?: string;
   description?: string;
+  currentPath?: 'home' | 'concept' | 'research';
+  heroHeader?: boolean;
 }
 
 const {
   title = 'Aperture — Compatibility infrastructure for AI agents',
-  description = 'Aperture is building compatibility checks for AI agents across models, SDKs and gateways. Coming soon.',
+  description = 'Aperture is researching compatibility checks for AI agents across models, SDKs and gateways before releases reach production.',
+  currentPath = 'home',
+  heroHeader = false,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
@@ -27,36 +33,111 @@ const base = import.meta.env.BASE_URL;
         var root = document.documentElement;
         var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
         function stored() {
-          try { return localStorage.getItem(key); } catch (e) { return null; }
+          try {
+            return localStorage.getItem(key);
+          } catch (e) {
+            return null;
+          }
         }
         function apply(theme) {
           root.setAttribute('data-theme', theme);
           root.style.colorScheme = theme;
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#141413' : '#ffffff');
+          if (meta) {
+            meta.setAttribute('content', theme === 'dark' ? '#141413' : '#ffffff');
+          }
         }
         apply(stored() || (media && media.matches ? 'dark' : 'light'));
         document.addEventListener('DOMContentLoaded', function () {
           var button = document.getElementById('theme-toggle');
-          if (!button) return;
-          function syncLabel() {
-            button.setAttribute(
-              'aria-label',
-              root.getAttribute('data-theme') === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
-            );
-          }
-          syncLabel();
-          button.addEventListener('click', function () {
-            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            apply(next);
-            try { localStorage.setItem(key, next); } catch (e) {}
+          if (button) {
+            function syncLabel() {
+              var isDark = root.getAttribute('data-theme') === 'dark';
+              button.setAttribute(
+                'aria-label',
+                isDark ? 'Switch to light mode' : 'Switch to dark mode'
+              );
+            }
             syncLabel();
-          });
-          if (media && media.addEventListener) {
-            media.addEventListener('change', function (event) {
-              if (!stored()) apply(event.matches ? 'dark' : 'light');
+            button.addEventListener('click', function () {
+              var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+              apply(next);
+              try {
+                localStorage.setItem(key, next);
+              } catch (e) {}
+              syncLabel();
             });
+            if (media && media.addEventListener) {
+              media.addEventListener('change', function (event) {
+                if (!stored()) {
+                  apply(event.matches ? 'dark' : 'light');
+                  syncLabel();
+                }
+              });
+            }
           }
+
+          document.addEventListener('click', function (event) {
+            var target = event.target;
+            if (!target || !(target instanceof Element)) return;
+
+            var copyBtn = target.closest('[data-copy-text]');
+            if (copyBtn) {
+              var text = copyBtn.getAttribute('data-copy-text') || '';
+              var prev = copyBtn.getAttribute('data-copy-default') || copyBtn.textContent || 'Copy';
+              copyBtn.setAttribute('data-copy-default', prev);
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(function () {});
+              }
+              copyBtn.setAttribute('data-copied', 'true');
+              copyBtn.textContent = 'Copied';
+              window.setTimeout(function () {
+                copyBtn.removeAttribute('data-copied');
+                copyBtn.textContent = prev;
+              }, 1600);
+              return;
+            }
+
+            var tab = target.closest('[data-preset-tab]');
+            if (tab) {
+              var tablist = tab.closest('[data-preset-tabs]');
+              if (!tablist) return;
+              var targetId = tab.getAttribute('data-preset-tab');
+              tablist.querySelectorAll('[data-preset-tab]').forEach(function (btn) {
+                var active = btn.getAttribute('data-preset-tab') === targetId;
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+              });
+              var container = tablist.parentElement;
+              if (!container) return;
+              container.querySelectorAll('[data-preset-panel]').forEach(function (panel) {
+                if (panel.getAttribute('data-preset-panel') === targetId) {
+                  panel.removeAttribute('hidden');
+                } else {
+                  panel.setAttribute('hidden', '');
+                }
+              });
+              return;
+            }
+
+            var heroTab = target.closest('[data-hero-tab]');
+            if (heroTab) {
+              var heroList = heroTab.closest('[data-hero-tabs]');
+              var windowBody = heroTab.closest('.hero-window-body');
+              if (!heroList || !windowBody) return;
+              var heroId = heroTab.getAttribute('data-hero-tab');
+              heroList.querySelectorAll('[data-hero-tab]').forEach(function (btn) {
+                var active = btn.getAttribute('data-hero-tab') === heroId;
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+              });
+              windowBody.querySelectorAll('[data-hero-panel]').forEach(function (panel) {
+                if (panel.getAttribute('data-hero-panel') === heroId) {
+                  panel.removeAttribute('hidden');
+                } else {
+                  panel.setAttribute('hidden', '');
+                }
+              });
+            }
+          });
         });
       })();
     </script>
@@ -67,44 +148,12 @@ const base = import.meta.env.BASE_URL;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="brand" href={base} aria-label="Aperture home">
-          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <circle cx="32" cy="32" r="21" stroke="var(--brand-mark)" stroke-width="3"></circle>
-            <path d="M32 10 47 38H17L32 10Z" fill="var(--brand-mark)"></path>
-            <path d="M32 54 17 26h30L32 54Z" fill="currentColor" fill-opacity=".18"></path>
-          </svg>
-          <span>Aperture</span>
-          <span class="Label Label--neutral brand-label">Research preview</span>
-        </a>
-        <nav class="header-nav" aria-label="Primary">
-          <a href="#research">Research</a>
-          <a href="https://github.com/RavaniRoshan/agent-eval-audit">GitHub</a>
-          <button class="Button Button--icon" id="theme-toggle" type="button" aria-label="Switch to dark mode">
-            <svg class="icon icon-moon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M9.598 1.591a.749.749 0 0 1 .785-.999 7.25 7.25 0 1 1-8.593 8.593.75.75 0 0 1 .999-.785 5.25 5.25 0 0 0 6.809-6.809Z"></path>
-            </svg>
-            <svg class="icon icon-sun" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0Zm0 13a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13Zm8-5a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8ZM3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8Zm10.657-5.657a.75.75 0 0 1 0 1.061l-1.061 1.06a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.062 0ZM4.464 11.536a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0Zm8.193 0a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 1 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM4.464 4.464a.75.75 0 0 1-1.06 0L2.343 3.403a.75.75 0 0 1 1.06-1.06l1.061 1.06a.75.75 0 0 1 0 1.061ZM8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z"></path>
-            </svg>
-          </button>
-        </nav>
-      </div>
-    </header>
+    <SiteHeader currentPath={currentPath} heroMode={heroHeader} />
 
     <main id="main">
       <slot />
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap footer-inner">
-        <p>Aperture · Research preview</p>
-        <div class="footer-links">
-          <a href="https://github.com/RavaniRoshan/agent-eval-audit">GitHub</a>
-          <span>© 2026 Aperture</span>
-        </div>
-      </div>
-    </footer>
+    <SiteFooter />
   </body>
 </html>

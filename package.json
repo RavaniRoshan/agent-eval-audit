@@ -1,0 +1,15 @@
+{
+  "name": "agent-eval-audit",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "site"
+  ],
+  "scripts": {
+    "dev": "npm --prefix site run dev",
+    "build": "npm --prefix site run build",
+    "preview": "npm --prefix site run preview",
+    "start": "npm --prefix site run preview",
+    "lint": "npm --prefix site run build"
+  }
+}

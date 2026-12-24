@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" role="img" aria-labelledby="title desc">
+<title id="title">Historical replay coverage versus missed pass-to-fail observations</title>
+<desc id="desc">Across eight dated comparisons there were 300 pass-to-fail observations on baseline successes. The frozen 100 surfaced 202 and missed 98. Of 65 losses on previously stable tasks, 0 were surfaced and 65 were missed.</desc>
+<rect width="920" height="440" fill="#ffffff"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#111827}</style>
+<text x="30.0" y="36.0" font-size="20" font-weight="bold" text-anchor="start" fill="#111827">Historical replay: 202 of 300 loss events surfaced in the frozen 100</text>
+<text x="30.0" y="60.0" font-size="13" font-weight="normal" text-anchor="start" fill="#4b5563">Dated SWE-bench Verified comparisons (n=100 selection, 8 targets); observed pass-to-fail events, not confirmed defects.</text>
+<text x="30.0" y="108.0" font-size="15" font-weight="bold" text-anchor="start" fill="#111827">All loss events on baseline successes</text>
+<rect x="300.0" y="128.0" width="580.0" height="54.0" fill="#d1d5db" rx="0"/>
+<rect x="300.0" y="128.0" width="390.5" height="54.0" fill="#1f4e79" rx="0"/>
+<text x="308.0" y="160.0" font-size="14" font-weight="bold" text-anchor="start" fill="#ffffff">Surfaced 202 (67.3%)</text>
+<text x="872.0" y="160.0" font-size="14" font-weight="bold" text-anchor="end" fill="#111827">Missed 98</text>
+<text x="300.0" y="204.0" font-size="12" font-weight="normal" text-anchor="start" fill="#4b5563">n = 300 observed loss events</text>
+<text x="30.0" y="250.0" font-size="15" font-weight="bold" text-anchor="start" fill="#111827">Losses on previously stable tasks</text>
+<rect x="300.0" y="270.0" width="580.0" height="54.0" fill="#d1d5db" rx="0"/>
+<text x="310.0" y="302.0" font-size="14" font-weight="bold" text-anchor="start" fill="#1f4e79">Surfaced 0</text>
+<text x="872.0" y="302.0" font-size="14" font-weight="bold" text-anchor="end" fill="#111827">Missed 65 of 65</text>
+<text x="300.0" y="346.0" font-size="12" font-weight="normal" text-anchor="start" fill="#4b5563">Previously stable = no observed failure in the designated history</text>
+<text x="30.0" y="395.0" font-size="12" font-weight="normal" text-anchor="start" fill="#4b5563">Source: work/2026-12-23/reproduction/replay/summary.csv (dated, n=100, history).</text>
+<text x="30.0" y="418.0" font-size="12" font-weight="normal" text-anchor="start" fill="#4b5563">A missed event is outside the selected 100; it does not establish that the event was a real regression.</text>
+</svg>

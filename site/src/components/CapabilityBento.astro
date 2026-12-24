@@ -1,0 +1,108 @@
+---
+import StatusPill from './StatusPill.astro';
+---
+
+<section class="section" id="capabilities" aria-labelledby="capabilities-title">
+  <div class="wrap">
+    <div class="family-head">
+      <p class="section-eyebrow">Protocol failure surfaces</p>
+      <h2 id="capabilities-title">Three places an agent loop breaks after Turn 1 passes.</h2>
+      <p class="section-lede family-lede">
+        Every provider emits valid SSE frames on paper. Compatibility fails in the seams between
+        streamed deltas, parallel block ordering, and Turn-2 state continuation.
+      </p>
+    </div>
+
+    <div class="bento-3">
+      <article class="bento-card">
+        <div class="bento-visual">
+          <div class="mini-trace">
+            <div class="mini-row">
+              <span class="mono">chunk 02</span>
+              <span class="mono">id: "call_01"</span>
+            </div>
+            <div class="mini-row">
+              <span class="mono">chunk 04</span>
+              <span class="mono">id: null</span>
+            </div>
+            <div class="mini-row mini-row--warn">
+              <span class="mono">chunk 05</span>
+              <span class="mono">id: "" ✕ wiped</span>
+            </div>
+          </div>
+        </div>
+        <div class="bento-card-body">
+          <div class="bento-card-top">
+            <span class="focus-index mono tabular-nums">01</span>
+            <StatusPill status="partial" />
+          </div>
+          <h3>Streamed delta identity</h3>
+          <p>
+            Arguments, tool names, and call IDs arrive across fragments. Overwriting non-empty
+            fields with empty string deltas orphans Turn-2 tool results.
+          </p>
+        </div>
+      </article>
+
+      <article class="bento-card">
+        <div class="bento-visual">
+          <div class="mini-trace">
+            <div class="mini-row">
+              <span class="mono">stream</span>
+              <span class="mono">[call_a1, call_b2]</span>
+            </div>
+            <div class="mini-row mini-row--warn">
+              <span class="mono">proxy</span>
+              <span class="mono">[call_b2, call_a1] ◐</span>
+            </div>
+            <div class="mini-row">
+              <span class="mono">turn 2</span>
+              <span class="mono">output index drift</span>
+            </div>
+          </div>
+        </div>
+        <div class="bento-card-body">
+          <div class="bento-card-top">
+            <span class="focus-index mono tabular-nums">02</span>
+            <StatusPill status="partial" />
+          </div>
+          <h3>Parallel call ordering</h3>
+          <p>
+            Concurrent tool calls can parse cleanly chunk-by-chunk while a gateway silently
+            re-indexes or drops a block before Turn-2 history validation.
+          </p>
+        </div>
+      </article>
+
+      <article class="bento-card">
+        <div class="bento-visual">
+          <div class="mini-trace">
+            <div class="mini-row mini-row--ok">
+              <span class="mono">Turn 1</span>
+              <span class="mono">200 SSE · [DONE] ✓</span>
+            </div>
+            <div class="mini-row mini-row--err">
+              <span class="mono">Turn 2</span>
+              <span class="mono">400 tool_call_id ✕</span>
+            </div>
+            <div class="mini-row">
+              <span class="mono">fallback</span>
+              <span class="mono">? unverified</span>
+            </div>
+          </div>
+        </div>
+        <div class="bento-card-body">
+          <div class="bento-card-top">
+            <span class="focus-index mono tabular-nums">03</span>
+            <StatusPill status="hold" />
+          </div>
+          <h3>Multi-turn continuation</h3>
+          <p>
+            Basic text checks stop at Turn 1. Real agent loops only prove compatibility when the
+            provider accepts the tool output on the next request.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

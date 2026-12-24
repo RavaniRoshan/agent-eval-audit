@@ -1,0 +1,65 @@
+---
+import StatusPill from './StatusPill.astro';
+import type { RoutePreset } from '../data/routes';
+
+interface Props {
+  preset: RoutePreset;
+}
+
+const { preset } = Astro.props;
+---
+
+<div class="Box trace-box">
+  <div class="Box-header">
+    <div>
+      <p class="Box-title">Pre-release check trace</p>
+      <p class="Box-subtitle mono">{preset.subtitle}</p>
+    </div>
+    <span class="Label Label--neutral">5 sequential checks</span>
+  </div>
+
+  <div class="trace-list" role="region" aria-label={`Pre-release compatibility trace for ${preset.shortLabel}`}>
+    {preset.checks.map((check) => (
+      <details class="trace-item" open={check.defaultOpen ? true : undefined}>
+        <summary class="trace-summary">
+          <span class="trace-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+              <path
+                d="M6 3.5L10.5 8L6 12.5"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="trace-main">
+            <span class="trace-title-group">
+              <span class="trace-index mono tabular-nums">{check.index}</span>
+              <span class="trace-name">{check.title}</span>
+            </span>
+            <span class="trace-reading mono tabular-nums">{check.reading}</span>
+          </span>
+          <StatusPill status={check.status} className="trace-pill" />
+        </summary>
+        <div class="trace-body">
+          <div class="trace-diff-wrap">
+            <div class="trace-diff-bar">
+              <span class="trace-diff-label mono">wire-diff · step {check.index}</span>
+              <button
+                class="copy-btn"
+                type="button"
+                data-copy-text={check.snippet}
+                aria-label={`Copy step ${check.index} snippet`}
+              >
+                Copy snippet
+              </button>
+            </div>
+            <pre class="trace-diff mono tabular-nums"><code>{check.snippet}</code></pre>
+          </div>
+          <p class="trace-note">{check.explanation}</p>
+        </div>
+      </details>
+    ))}
+  </div>
+</div>

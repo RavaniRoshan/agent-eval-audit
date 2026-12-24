@@ -1,0 +1,64 @@
+---
+import StatusPill from './StatusPill.astro';
+import type { RoutePreset } from '../data/routes';
+
+interface Props {
+  preset: RoutePreset;
+  href?: string;
+  ctaLabel?: string;
+}
+
+const { preset, href, ctaLabel = 'Inspect 5 trace steps' } = Astro.props;
+---
+
+{href ? (
+  <a class="route-card" href={href} aria-label="Inspect pre-release check trace details">
+    <div class="route-card-top">
+      <span class="route-path mono">{preset.routePath}</span>
+      <span class="route-preview-tag">Illustrative preview · Research in progress</span>
+    </div>
+
+    <div class="route-turns">
+      {preset.turns.map((turn) => (
+        <div class="route-turn">
+          <div class="route-turn-meta">
+            <span class="route-turn-label">{turn.label}</span>
+            <StatusPill status={turn.status} />
+          </div>
+          <span class="route-turn-value mono tabular-nums">{turn.reading}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="route-card-foot">
+      <span>{preset.footNote}</span>
+      <span class="route-card-cta">
+        {ctaLabel} <span class="link-arrow" aria-hidden="true">↓</span>
+      </span>
+    </div>
+  </a>
+) : (
+  <div class="route-card route-card--static">
+    <div class="route-card-top">
+      <span class="route-path mono">{preset.routePath}</span>
+      <span class="route-preview-tag">Illustrative preview · Research in progress</span>
+    </div>
+
+    <div class="route-turns">
+      {preset.turns.map((turn) => (
+        <div class="route-turn">
+          <div class="route-turn-meta">
+            <span class="route-turn-label">{turn.label}</span>
+            <StatusPill status={turn.status} />
+          </div>
+          <span class="route-turn-value mono tabular-nums">{turn.reading}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="route-card-foot">
+      <span>{preset.footNote}</span>
+      <span class="route-preview-tag">Turn 1 → Turn 2 → Release gate</span>
+    </div>
+  </div>
+)}

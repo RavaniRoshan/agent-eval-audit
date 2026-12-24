@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580" viewBox="0 0 1000 580" role="img" aria-labelledby="title desc">
+<title id="title">Configuration-specific reversals where a simpler rule beats historical mixing</title>
+<desc id="desc">Six equal-budget comparisons show a simpler policy finding more expected disagreements than historical mixing: M6 all 345 and other 245 first-result; D0 other 245 and all 345 recent pair; D6 frozen 100 recent pair; runs 7/8 frozen 100 recent pair.</desc>
+<rect width="1000" height="580" fill="#ffffff"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#111827}</style>
+<text x="30.0" y="36.0" font-size="20" font-weight="bold" text-anchor="start" fill="#111827">Configuration-specific reversals: historical mixing does not consistently win</text>
+<text x="30.0" y="60.0" font-size="13" font-weight="normal" text-anchor="start" fill="#4b5563">Expected disagreements at equal budget; selected cases where the named simpler policy is higher.</text>
+<line x1="380.0" y1="90.0" x2="380.0" y2="522.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="380.0" y="542.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">0</text>
+<line x1="506.7" y1="90.0" x2="506.7" y2="522.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="506.7" y="542.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">10</text>
+<line x1="633.3" y1="90.0" x2="633.3" y2="522.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="633.3" y="542.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">20</text>
+<line x1="760.0" y1="90.0" x2="760.0" y2="522.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="760.0" y="542.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">30</text>
+<rect x="620.0" y="74.0" width="12.0" height="12.0" fill="#1f4e79" rx="0"/>
+<text x="638.0" y="85.0" font-size="12" font-weight="normal" text-anchor="start" fill="#111827">Historical mixing</text>
+<rect x="760.0" y="74.0" width="12.0" height="12.0" fill="#c55a11" rx="0"/>
+<text x="778.0" y="85.0" font-size="12" font-weight="normal" text-anchor="start" fill="#111827">Named simpler policy</text>
+<text x="368.0" y="114.0" font-size="12" font-weight="normal" text-anchor="end" fill="#111827">M6, all 345, budget 69</text>
+<rect x="380.0" y="100.0" width="264.8" height="17.0" fill="#1f4e79" rx="0"/>
+<text x="650.8" y="113.0" font-size="11" font-weight="bold" text-anchor="start" fill="#111827">20.91 historical</text>
+<rect x="380.0" y="121.0" width="359.2" height="17.0" fill="#c55a11" rx="0"/>
+<text x="745.2" y="134.0" font-size="11" font-weight="bold" text-anchor="start" fill="#111827">28.36 First-result</text>
+<text x="985.0" y="127.0" font-size="12" font-weight="bold" text-anchor="end" fill="#c55a11">+7.45</text>
+<text x="368.0" y="186.0" font-size="12" font-weight="normal" text-anchor="end" fill="#111827">M6, other 245, budget 49</text>
+<rect x="380.0" y="172.0" width="127.0" height="17.0" fill="#1f4e79" rx="0"/>
+<text x="513.0" y="185.0" font-size="11" font-weight="bold" text-anchor="start" fill="#111827">10.03 historical</text>
+<rect x="380.0" y="193.0" width="134.8" height="17.0" fill="#c55a11" rx="0"/>
+<text x="520.8" y="206.0" font-size="11" font-weight="bold" text-anchor="start" fill="#111827">10.64 First-result</text>
+<text x="985.0" y="199.0" font-size="12" font-weight="bold" text-anchor="end" fill="#c55a11">+0.62</text>
+<text x="368.0" y="258.0" font-size="12" font-weight="normal" text-anchor="end" fill="#111827">D0, other 245, budget 49</text>
+<rect x="380.0" y="244.0" width="251.8" height="17.0" fill="#1f4e79" rx="0"/>
+<text x="637.8" y="257.0" font-size="11" font-weight="bold" text-anchor="start" fill="#111827">19.88 historical</text>
+<rect x="380.0" y="265.0" width="256.8" height="17.0" fill="#c55a11" rx="0"/>
+<text x="642.8" y="278.0" font-size="11" font-weight="bold" text-anchor="start" fill="#111827">20.28 Recent pair</text>
+<text x="985.0" y="271.0" font-size="12" font-weight="bold" text-anchor="end" fill="#c55a11">+0.40</text>
+<text x="368.0" y="330.0" font-size="12" font-weight="normal" text-anchor="end" fill="#111827">D0, all 345, budget 69</text>
+<rect x="380.0" y="316.0" width="359.1" height="17.0" fill="#1f4e79" rx="0"/>
+<text x="745.1" y="329.0" font-size="11" font-weight="bold" text-anchor="start" fill="#111827">28.35 historical</text>
+<rect x="380.0" y="337.0" width="367.3" height="17.0" fill="#c55a11" rx="0"/>
+<text x="753.3" y="350.0" font-size="11" font-weight="bold" text-anchor="start" fill="#111827">29.00 Recent pair</text>
+<text x="985.0" y="343.0" font-size="12" font-weight="bold" text-anchor="end" fill="#c55a11">+0.65</text>
+<text x="368.0" y="402.0" font-size="12" font-weight="normal" text-anchor="end" fill="#111827">D6, frozen 100, budget 20</text>
+<rect x="380.0" y="388.0" width="84.4" height="17.0" fill="#1f4e79" rx="0"/>
+<text x="470.4" y="401.0" font-size="11" font-weight="bold" text-anchor="start" fill="#111827">6.67 historical</text>
+<rect x="380.0" y="409.0" width="89.6" height="17.0" fill="#c55a11" rx="0"/>
+<text x="475.6" y="422.0" font-size="11" font-weight="bold" text-anchor="start" fill="#111827">7.07 Recent pair</text>
+<text x="985.0" y="415.0" font-size="12" font-weight="bold" text-anchor="end" fill="#c55a11">+0.40</text>
+<text x="368.0" y="474.0" font-size="12" font-weight="normal" text-anchor="end" fill="#111827">Runs 7/8, frozen 100, budget 20</text>
+<rect x="380.0" y="460.0" width="88.1" height="17.0" fill="#1f4e79" rx="0"/>
+<text x="474.1" y="473.0" font-size="11" font-weight="bold" text-anchor="start" fill="#111827">6.96 historical</text>
+<rect x="380.0" y="481.0" width="99.1" height="17.0" fill="#c55a11" rx="0"/>
+<text x="485.1" y="494.0" font-size="11" font-weight="bold" text-anchor="start" fill="#111827">7.83 Recent pair</text>
+<text x="985.0" y="487.0" font-size="12" font-weight="bold" text-anchor="end" fill="#c55a11">+0.87</text>
+<text x="30.0" y="536.0" font-size="12" font-weight="normal" text-anchor="start" fill="#4b5563">Source: work/2026-12-23/results/policy_comparison.csv; runs 7/8 uses history 0-4, first 7, repeat 8.</text>
+<text x="30.0" y="557.0" font-size="12" font-weight="normal" text-anchor="start" fill="#4b5563">Configuration labels are source-directory labels, not controlled temperature claims. Pools share tasks and are not independent.</text>
+</svg>

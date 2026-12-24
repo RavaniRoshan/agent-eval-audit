@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RouteSummaryCard from '../components/RouteSummaryCard.astro';
+import TraceInspector from '../components/TraceInspector.astro';
+import { ROUTE_PRESETS } from '../data/routes';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="Concept preview — Aperture"
+  description="Inspect 3 static illustrative pre-release tool-loop check traces across OpenAI-compat, Anthropic Messages, and Responses routes."
+  currentPath="concept"
+>
+  <div class="wrap">
+    <header class="page-hero">
+      <div class="hero-topline">
+        <span class="hero-brand">Aperture</span>
+        <span class="hero-role">Concept preview</span>
+      </div>
+      <h1 class="page-h1">What must still work before a release?</h1>
+      <p class="page-lede">
+        A successful HTTP <span class="mono tabular-nums">200</span> stream is not a working agent.
+        Switch between three illustrative protocol routes below to see how Turn-1 health checks stay
+        green while Turn-2 tool continuation fails.
+      </p>
+    </header>
+
+    <section class="section section--compact" aria-labelledby="preset-title">
+      <div class="section-rule" aria-hidden="true"></div>
+      <div class="section-head">
+        <p class="section-eyebrow" id="preset-title">Illustrative route presets</p>
+        <div class="preset-tabs" role="tablist" aria-label="Illustrative route presets" data-preset-tabs>
+          {ROUTE_PRESETS.map((preset, idx) => (
+            <button
+              class="preset-tab"
+              type="button"
+              role="tab"
+              id={`tab-${preset.id}`}
+              aria-controls={`panel-${preset.id}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-preset-tab={preset.id}
+            >
+              <span>{preset.shortLabel}</span>
+            </button>
+          ))}
+        </div>
+
+        {ROUTE_PRESETS.map((preset, idx) => (
+          <div
+            class="preset-panel"
+            id={`panel-${preset.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${preset.id}`}
+            data-preset-panel={preset.id}
+            hidden={idx !== 0 ? true : undefined}
+          >
+            <RouteSummaryCard preset={preset} />
+            <div style="margin-top: 20px;">
+              <TraceInspector preset={preset} />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="honesty-row">
+        <p class="honesty-caption">
+          Illustrative concept traces from ongoing research. Not live product telemetry.
+        </p>
+        <a class="ui-link" href={`${base}research/`}>
+          Read the published negative study <span class="link-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="taxonomy-title">
+      <div class="section-rule" aria-hidden="true"></div>
+      <div class="section-head">
+        <p class="section-eyebrow">Check design</p>
+        <h2 id="taxonomy-title">Why sequential checks separate Turn 1 from Turn 2.</h2>
+        <p class="section-lede">
+          Single-turn benchmarks miss stateful protocol failures. Every preset runs in operational
+          execution order from SSE frame shape through Turn-2 continuation and release gating.
+        </p>
+      </div>
+
+      <ul class="focus-list" aria-label="Sequential check principles">
+        <li>
+          <span class="focus-index mono tabular-nums">01</span>
+          <div>
+            <h3>Observable wire values over vague labels</h3>
+            <p>
+              Each row reports concrete readings—status codes, delta chunk counts, or dropped call
+              IDs—so engineers can trace the exact structural mismatch without guessing.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="focus-index mono tabular-nums">02</span>
+          <div>
+            <h3>Four-state honesty keeps Unverified distinct from Hold</h3>
+            <p>
+              When a fallback path or secondary provider has not been tested, Aperture marks it{' '}
+              <span class="mono">? Unverified</span> rather than conflating missing evidence with a
+              pass or a failure.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="focus-index mono tabular-nums">03</span>
+          <div>
+            <h3>Grounded in audit scope limits</h3>
+            <p>
+              Consistent with <span class="mono">audit.py</span> in the repository, a passing smoke
+              subset never proves full-suite or multi-turn continuation safety.
+            </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

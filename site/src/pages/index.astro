@@ -1,125 +1,134 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSlab from '../components/HeroSlab.astro';
+import CapabilityBento from '../components/CapabilityBento.astro';
+import RouteSummaryCard from '../components/RouteSummaryCard.astro';
+import TraceInspector from '../components/TraceInspector.astro';
+import FaqSection from '../components/FaqSection.astro';
+import ExploreCta from '../components/ExploreCta.astro';
+import { ROUTE_PRESETS } from '../data/routes';
+import { STUDY_FIGURES, STUDY_METRICS } from '../data/research';
+
+const base = import.meta.env.BASE_URL;
+const featuredFigures = [STUDY_FIGURES[3], STUDY_FIGURES[4]];
 ---
 
-<BaseLayout>
-  <div class="wrap">
-    <header class="hero">
-      <div class="hero-topline">
-        <span class="hero-brand">Aperture</span>
-        <span class="hero-role">Compatibility infrastructure</span>
-      </div>
+<BaseLayout currentPath="home" heroHeader={true}>
+  <HeroSlab />
 
-      <div class="hero-grid">
-        <div>
-          <h1>Compatibility infrastructure for AI agents.</h1>
-        </div>
-        <div class="hero-side">
-          <p class="hero-lede">
-            <span class="hero-lede-strong">Aperture is in research and early development.</span>
-            We are building ways for engineering teams to catch AI integration failures across
-            models, SDKs and gateways before they reach production.
-          </p>
-        </div>
-        <div class="hero-actions">
-          <a class="Button Button--primary" href="https://github.com/RavaniRoshan/agent-eval-audit">
-            Read the research
+  <CapabilityBento />
+
+  <section class="section" id="concept" aria-labelledby="concept-title">
+    <div class="wrap">
+      <div class="section-rule" aria-hidden="true"></div>
+      <div class="section-head">
+        <div class="section-head-row">
+          <div>
+            <p class="section-eyebrow">Concept preview</p>
+            <h2 id="concept-title">What must still work before a release?</h2>
+            <p class="section-lede">
+              A successful response is not a working agent. Switch between three illustrative route
+              presets to inspect how a green Turn 1 can still break Turn 2.
+            </p>
+          </div>
+          <a class="ui-link" href={`${base}concept/`}>
+            Open full Concept page <span class="link-arrow" aria-hidden="true">→</span>
           </a>
-          <a class="Button" href="#concept">Explore the concept</a>
-          <span class="Label Label--neutral">
-            <span class="status-dot" aria-hidden="true"></span>
-            Coming soon
-          </span>
         </div>
       </div>
 
-      <div class="status-bar" role="status" aria-label="Aperture status">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span class="status-bar-text">Compatibility checks for AI agents</span>
-        <span class="status-bar-meta">Coming soon</span>
-      </div>
-    </header>
+      <div>
+        <div class="preset-tabs" role="tablist" aria-label="Illustrative route presets" data-preset-tabs>
+          {ROUTE_PRESETS.map((preset, idx) => (
+            <button
+              class="preset-tab"
+              type="button"
+              role="tab"
+              id={`home-tab-${preset.id}`}
+              aria-controls={`home-panel-${preset.id}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-preset-tab={preset.id}
+            >
+              <span>{preset.shortLabel}</span>
+            </button>
+          ))}
+        </div>
 
-    <section class="section" id="concept" aria-labelledby="concept-title">
+        {ROUTE_PRESETS.map((preset, idx) => (
+          <div
+            class="preset-panel"
+            id={`home-panel-${preset.id}`}
+            role="tabpanel"
+            aria-labelledby={`home-tab-${preset.id}`}
+            data-preset-panel={preset.id}
+            hidden={idx !== 0 ? true : undefined}
+          >
+            <RouteSummaryCard preset={preset} />
+            <div style="margin-top: 16px;">
+              <TraceInspector preset={preset} />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="honesty-row">
+        <p class="honesty-caption">
+          Illustrative concept traces from ongoing research. Not live product telemetry.
+        </p>
+        <a class="ui-link" href={`${base}concept/`}>
+          Inspect all route notes <span class="link-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="research" aria-labelledby="research-title">
+    <div class="wrap">
       <div class="section-rule" aria-hidden="true"></div>
       <div class="section-head">
-        <p class="section-eyebrow">Concept preview</p>
-        <h2 id="concept-title">What must still work before a release?</h2>
-        <p class="section-lede">
-          A successful response is not a working agent. Aperture is researching how to make the
-          path from a streamed tool call to the next request visible before users discover a
-          failure.
-        </p>
-      </div>
-
-      <div class="Box Box--feature">
-        <div class="Box-header">
-          <p class="Box-title">Before a release</p>
-          <span class="Label Label--attention">Coming soon</span>
-        </div>
-        <div class="table-scroll">
-          <table class="Table">
-            <thead>
-              <tr>
-                <th scope="col">Check</th>
-                <th scope="col">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <span class="check-name">Protocol &amp; streaming</span>
-                  <span class="check-detail">Responses and SSE events arrive in the expected shape.</span>
-                </td>
-                <td><span class="Label Label--neutral">Mapped</span></td>
-              </tr>
-              <tr>
-                <td>
-                  <span class="check-name">Tool-call identity</span>
-                  <span class="check-detail">One logical call keeps its name, ID and complete arguments.</span>
-                </td>
-                <td><span class="Label Label--accent">In research</span></td>
-              </tr>
-              <tr>
-                <td>
-                  <span class="check-name">Parallel calls &amp; ordering</span>
-                  <span class="check-detail">Concurrent tool calls remain distinct and ordered.</span>
-                </td>
-                <td><span class="Label Label--accent">In research</span></td>
-              </tr>
-              <tr>
-                <td>
-                  <span class="check-name">Multi-turn continuation</span>
-                  <span class="check-detail">The next request still works after a tool result.</span>
-                </td>
-                <td><span class="Label Label--accent">In research</span></td>
-              </tr>
-              <tr>
-                <td>
-                  <span class="check-name">Release recommendation</span>
-                  <span class="check-detail">Keep, hold or mark a route unverified before shipping.</span>
-                </td>
-                <td><span class="Label Label--attention">Coming soon</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="Box-footer">
-          Illustrative concept stages. Not live product results.
+        <div class="section-head-row">
+          <div>
+            <p class="section-eyebrow">Research</p>
+            <h2 id="research-title">Method and limits, published.</h2>
+            <p class="section-lede">
+              Our December 23 study on historical evaluation instability was a qualified negative
+              result. All six figures, data tables, and reproducibility scripts are published.
+            </p>
+          </div>
+          <a class="ui-link" href={`${base}research/`}>
+            View all 6 figures &amp; tables <span class="link-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
-    </section>
 
-    <section class="section" id="research" aria-labelledby="research-title">
-      <div class="section-rule" aria-hidden="true"></div>
-      <div class="section-head">
-        <p class="section-eyebrow">Research</p>
-        <h2 id="research-title">Method and limits, published.</h2>
-        <p class="section-lede">
-          Our first study on historical evaluation instability was a qualified negative result.
-          The method, data notes, reproducibility guide and limitations are available in the
-          public repository.
-        </p>
+      <div class="study-strip" aria-label="Published study record counts">
+        {STUDY_METRICS.map((metric) => (
+          <div class="study-metric">
+            <span class="study-metric-value mono tabular-nums">{metric.value}</span>
+            <span class="study-metric-label">{metric.label}</span>
+          </div>
+        ))}
+      </div>
+
+      <div class="figures-grid" style="margin-bottom: 20px;">
+        {featuredFigures.map((fig) => (
+          <figure class="figure-card">
+            <div class="figure-frame">
+              <img
+                src={`${base}${fig.src}`}
+                width={fig.width}
+                height={fig.height}
+                alt={fig.alt}
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="figure-meta">
+              <span class="figure-number mono">{fig.number}</span>
+              <h3 class="figure-title">{fig.title}</h3>
+              <p class="figure-caption">{fig.caption}</p>
+            </figcaption>
+          </figure>
+        ))}
       </div>
 
       <div class="research-grid">
@@ -127,51 +136,37 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <p class="card-eyebrow">Published study</p>
           <h3>Historical evaluation instability</h3>
           <p>
-            345 baseline-success tasks, six configuration labels, ten repeated runs each and
-            20,700 aligned outcome cells. On 100 frozen tasks, 63 mixed between pass and
-            failure/empty with no version change.
+            <span class="tabular-nums">345</span> baseline-success tasks,{' '}
+            <span class="tabular-nums">6</span> configuration labels,{' '}
+            <span class="tabular-nums">10</span> repeated runs each and{' '}
+            <span class="tabular-nums">20,700</span> aligned outcome cells. On{' '}
+            <span class="tabular-nums">100</span> frozen tasks,{' '}
+            <span class="tabular-nums">63</span> mixed between pass and failure/empty with no
+            version change.
           </p>
-          <a class="ui-link" href="https://github.com/RavaniRoshan/agent-eval-audit/blob/main/research/FINAL_REPORT.md">
-            Read the final report →
+          <a class="ui-link" href={`${base}research/`}>
+            Explore all 6 figures &amp; tables <span class="link-arrow" aria-hidden="true">→</span>
           </a>
         </article>
         <article class="card">
-          <p class="card-eyebrow">Current question</p>
-          <h3>Which integration will break?</h3>
+          <p class="card-eyebrow">Open-source audit utility</p>
+          <h3>Final report &amp; audit.py</h3>
           <p>
-            When a model, SDK, gateway or provider changes, can a team detect that an AI agent's
-            tool loop will fail before the release reaches users? We are validating this problem
-            with gateway and agent teams.
+            Compare any smoke-suite selection against a complete run with zero dependencies, or read
+            the full December 23 report and limitations in the repository.
           </p>
-          <a class="ui-link" href="https://github.com/RavaniRoshan/agent-eval-audit">
-            View the repository →
+          <a
+            class="ui-link"
+            href="https://github.com/RavaniRoshan/agent-eval-audit/blob/main/research/FINAL_REPORT.md"
+          >
+            Read FINAL_REPORT.md <span class="link-arrow" aria-hidden="true">→</span>
           </a>
         </article>
       </div>
+    </div>
+  </section>
 
-      <ul class="focus-list" aria-label="Research focus">
-        <li>
-          <span class="focus-index">01</span>
-          <div>
-            <h3>Model and provider compatibility</h3>
-            <p>Different providers can expose different streaming shapes, reasoning fields and finish reasons for the same logical request.</p>
-          </div>
-        </li>
-        <li>
-          <span class="focus-index">02</span>
-          <div>
-            <h3>Tool-call integrity</h3>
-            <p>Arguments, names and call identities arrive in fragments. A parser must preserve one logical call without rejecting valid intermediate chunks.</p>
-          </div>
-        </li>
-        <li>
-          <span class="focus-index">03</span>
-          <div>
-            <h3>The next request matters</h3>
-            <p>A first turn can succeed and still leave state that breaks the second request after a tool result. A basic text check can stay green while the agent loop fails.</p>
-          </div>
-        </li>
-      </ul>
-    </section>
-  </div>
+  <FaqSection />
+
+  <ExploreCta />
 </BaseLayout>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Unchanged-agent outcome disagreement rates</title>
+<desc id="desc">On the frozen 100, pairs of repeated Devstral-2 temperature-zero runs disagree 23.69 to 24.60 percent. The zero-versus-default setting comparison is 24.44 percent. On the other 245 baseline successes the rates are 8.41 and 9.02 percent.</desc>
+<rect width="960" height="500" fill="#ffffff"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#111827}</style>
+<text x="30.0" y="36.0" font-size="20" font-weight="bold" text-anchor="start" fill="#111827">Unchanged-agent noise control: about one in four frozen-set task pairs disagree</text>
+<text x="30.0" y="60.0" font-size="13" font-weight="normal" text-anchor="start" fill="#4b5563">Pairs omit evaluation errors (X). E counts as unsuccessful; M0 vs M6 changes a setting, not a version.</text>
+<text x="70.0" y="97.0" font-size="15" font-weight="bold" text-anchor="start" fill="#111827">Frozen 100</text>
+<line x1="70.0" y1="120.0" x2="70.0" y2="420.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="70.0" y="438.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">0%</text>
+<line x1="186.7" y1="120.0" x2="186.7" y2="420.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="186.7" y="438.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">10%</text>
+<line x1="303.3" y1="120.0" x2="303.3" y2="420.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="303.3" y="438.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">20%</text>
+<line x1="420.0" y1="120.0" x2="420.0" y2="420.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="420.0" y="438.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">30%</text>
+<text x="70.0" y="148.0" font-size="12" font-weight="normal" text-anchor="start" fill="#111827">Runs 0-4</text>
+<rect x="70.0" y="156.0" width="350.0" height="42.0" fill="#f3f4f6" rx="0"/>
+<rect x="70.0" y="156.0" width="2.8" height="42.0" fill="#1f4e79" rx="0"/>
+<text x="78.8" y="185.0" font-size="12" font-weight="bold" text-anchor="start" fill="#111827">236/996  23.69%</text>
+<text x="70.0" y="216.0" font-size="12" font-weight="normal" text-anchor="start" fill="#111827">Runs 5-9</text>
+<rect x="70.0" y="224.0" width="350.0" height="42.0" fill="#f3f4f6" rx="0"/>
+<rect x="70.0" y="224.0" width="2.9" height="42.0" fill="#1f4e79" rx="0"/>
+<text x="78.9" y="253.0" font-size="12" font-weight="bold" text-anchor="start" fill="#111827">246/1,000  24.60%</text>
+<text x="70.0" y="284.0" font-size="12" font-weight="normal" text-anchor="start" fill="#111827">All ten runs</text>
+<rect x="70.0" y="292.0" width="350.0" height="42.0" fill="#f3f4f6" rx="0"/>
+<rect x="70.0" y="292.0" width="2.8" height="42.0" fill="#1f4e79" rx="0"/>
+<text x="78.8" y="321.0" font-size="12" font-weight="bold" text-anchor="start" fill="#111827">1,086/4,491  24.18%</text>
+<text x="70.0" y="352.0" font-size="12" font-weight="normal" text-anchor="start" fill="#111827">M0 vs M6, all ten</text>
+<rect x="70.0" y="360.0" width="350.0" height="42.0" fill="#f3f4f6" rx="0"/>
+<rect x="70.0" y="360.0" width="2.9" height="42.0" fill="#c55a11" rx="0"/>
+<text x="78.9" y="389.0" font-size="12" font-weight="bold" text-anchor="start" fill="#111827">2,442/9,990  24.44%</text>
+<text x="520.0" y="97.0" font-size="15" font-weight="bold" text-anchor="start" fill="#111827">Other 245</text>
+<line x1="520.0" y1="120.0" x2="520.0" y2="420.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="520.0" y="438.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">0%</text>
+<line x1="636.7" y1="120.0" x2="636.7" y2="420.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="636.7" y="438.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">10%</text>
+<line x1="753.3" y1="120.0" x2="753.3" y2="420.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="753.3" y="438.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">20%</text>
+<line x1="870.0" y1="120.0" x2="870.0" y2="420.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="870.0" y="438.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">30%</text>
+<text x="520.0" y="148.0" font-size="12" font-weight="normal" text-anchor="start" fill="#111827">Runs 0-4</text>
+<rect x="520.0" y="156.0" width="350.0" height="42.0" fill="#f3f4f6" rx="0"/>
+<rect x="520.0" y="156.0" width="1.0" height="42.0" fill="#6b7280" rx="0"/>
+<text x="527.0" y="185.0" font-size="12" font-weight="bold" text-anchor="start" fill="#111827">206/2,450  8.41%</text>
+<text x="520.0" y="216.0" font-size="12" font-weight="normal" text-anchor="start" fill="#111827">All ten runs</text>
+<rect x="520.0" y="224.0" width="350.0" height="42.0" fill="#f3f4f6" rx="0"/>
+<rect x="520.0" y="224.0" width="1.1" height="42.0" fill="#6b7280" rx="0"/>
+<text x="527.1" y="253.0" font-size="12" font-weight="bold" text-anchor="start" fill="#111827">994/11,025  9.02%</text>
+<text x="70.0" y="470.0" font-size="12" font-weight="normal" text-anchor="start" fill="#4b5563">Source: work/2026-12-23/results/reproduction_checks.json and data/observations.csv.</text>
+<text x="70.0" y="489.0" font-size="12" font-weight="normal" text-anchor="start" fill="#4b5563">Pairs share tasks and runs and are not independent trials. E-only sensitivity is in REPRODUCTION.md.</text>
+</svg>

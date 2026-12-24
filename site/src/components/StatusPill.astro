@@ -1,0 +1,16 @@
+---
+import { STATUS_META, type CheckStatus } from '../data/routes';
+
+interface Props {
+  status: CheckStatus;
+  className?: string;
+}
+
+const { status, className = '' } = Astro.props;
+const meta = STATUS_META[status];
+---
+
+<span class:list={['StatusPill', `StatusPill--${status}`, className]}>
+  <span aria-hidden="true">{meta.glyph}</span>
+  <span>{meta.label}</span>
+</span>

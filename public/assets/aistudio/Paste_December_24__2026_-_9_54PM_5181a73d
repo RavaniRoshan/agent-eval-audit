@@ -1,0 +1,207 @@
+Family
+https://21st.dev/community/sites/family.co
+
+Rebuild the Family website (https://family.co/) in my React project from these 18 captured sections, top to bottom. Match the captured look exactly: layout, spacing, fonts, colors, images, responsiveness and motion. Only adapt them to my brand if I ask.
+
+Each section's ZIP is its complete source. For every section:
+
+1. Download the ZIP of each section and copy its whole src/section/ folder into my project as src/sections/<folder>/. Copy every file in it (.jsx, .js, .css, .json, .svg, .html, images). Skip the rest of the ZIP: it is the Vite scaffold the capture was built in.
+2. Render the sections in this order, each inside a wrapper with its own class:
+```jsx
+import NavigationAndWalletHero from "./sections/navigation-and-wallet-hero/App.jsx"
+import "./sections/navigation-and-wallet-hero/style.css"
+import ExploreEthereum from "./sections/explore-ethereum/App.jsx"
+import "./sections/explore-ethereum/style.css"
+import SendReceiveAndSwap from "./sections/send-receive-and-swap/App.jsx"
+import "./sections/send-receive-and-swap/style.css"
+import WalletCapabilities from "./sections/wallet-capabilities/App.jsx"
+import "./sections/wallet-capabilities/style.css"
+import NftExperience from "./sections/nft-experience/App.jsx"
+import "./sections/nft-experience/style.css"
+import WatchWallets from "./sections/watch-wallets/App.jsx"
+import "./sections/watch-wallets/style.css"
+import UnderstandWalletActivity from "./sections/understand-wallet-activity/App.jsx"
+import "./sections/understand-wallet-activity/style.css"
+import WalletSecurity from "./sections/wallet-security/App.jsx"
+import "./sections/wallet-security/style.css"
+import OnboardingAndWallet from "./sections/onboarding-and-wallet/App.jsx"
+import "./sections/onboarding-and-wallet/style.css"
+import LatestFromFamily from "./sections/latest-from-family/App.jsx"
+import "./sections/latest-from-family/style.css"
+import DetailsAndRealTime from "./sections/details-and-real-time/App.jsx"
+import "./sections/details-and-real-time/style.css"
+import ProtectYourAssets from "./sections/protect-your-assets/App.jsx"
+import "./sections/protect-your-assets/style.css"
+import OrganiseYourWallet from "./sections/organise-your-wallet/App.jsx"
+import "./sections/organise-your-wallet/style.css"
+import SeeEverythingClearly from "./sections/see-everything-clearly/App.jsx"
+import "./sections/see-everything-clearly/style.css"
+import FriendsOfFamily from "./sections/friends-of-family/App.jsx"
+import "./sections/friends-of-family/style.css"
+import FrequentlyAskedQuestions from "./sections/frequently-asked-questions/App.jsx"
+import "./sections/frequently-asked-questions/style.css"
+import ExploreFamilyDownloadCall from "./sections/explore-family-download-call/App.jsx"
+import "./sections/explore-family-download-call/style.css"
+import Footer from "./sections/footer/App.jsx"
+import "./sections/footer/style.css"
+
+export default () => (
+  <>
+    <div className="navigation-and-wallet-hero-root"><NavigationAndWalletHero /></div>
+    <div className="explore-ethereum-root"><ExploreEthereum /></div>
+    <div className="send-receive-and-swap-root"><SendReceiveAndSwap /></div>
+    <div className="wallet-capabilities-root"><WalletCapabilities /></div>
+    <div className="nft-experience-root"><NftExperience /></div>
+    <div className="watch-wallets-root"><WatchWallets /></div>
+    <div className="understand-wallet-activity-root"><UnderstandWalletActivity /></div>
+    <div className="wallet-security-root"><WalletSecurity /></div>
+    <div className="onboarding-and-wallet-root"><OnboardingAndWallet /></div>
+    <div className="latest-from-family-root"><LatestFromFamily /></div>
+    <div className="details-and-real-time-root"><DetailsAndRealTime /></div>
+    <div className="protect-your-assets-root"><ProtectYourAssets /></div>
+    <div className="organise-your-wallet-root"><OrganiseYourWallet /></div>
+    <div className="see-everything-clearly-root"><SeeEverythingClearly /></div>
+    <div className="friends-of-family-root"><FriendsOfFamily /></div>
+    <div className="frequently-asked-questions-root"><FrequentlyAskedQuestions /></div>
+    <div className="explore-family-download-call-root"><ExploreFamilyDownloadCall /></div>
+    <div className="footer-root"><Footer /></div>
+  </>
+)
+```
+3. Install the npm packages the section files import that my project lacks.
+4. Scope every section's CSS. This is required: each stylesheet sets global body, html and * rules and reuses class names (.primary, .hidden) that collide across sections. In each section's CSS files, wrap everything except @font-face and @keyframes in `@scope (.<folder>-root) { ... }`, change html, body and :root selectors to :scope, prefix @keyframes names (and their uses) with the folder name, and give each wrapper `isolation: isolate` so layers with a negative z-index stay above its background.
+5. If my project uses Tailwind or another CSS reset, it strips browser defaults the section relies on (list markers, heading sizes, margins, img max-width). Restore them inside the wrapper, for example `:where(.<folder>-root) :where(ol, ul) { list-style: revert; margin: revert; padding: revert }`.
+6. `?raw` imports (import markup from "./hero.html?raw") only work in Vite. Elsewhere, turn each such file into a JS module that exports its contents as a string, or use the bundler's raw loader.
+7. In a TypeScript project, enable "allowJs" (or rename the .jsx files to .tsx). In Next.js, add "use client" to the section components and load them with next/dynamic and ssr: false if they touch window or document.
+8. Open the page and compare each section with its screenshot side by side; fix every difference.
+
+## 1. Navigation and wallet hero
+
+Folder: src/sections/navigation-and-wallet-hero/, wrapper class: navigation-and-wallet-hero-root
+Source ZIP: https://21st-sites-review.c65c8ba13697ad2e3b97b0ccff517f03.r2.cloudflarestorage.com/sites-v1/source/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/01-section/source.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ec0fc1f90161d267f4db1a6b3ed2de2c%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T162332Z&X-Amz-Expires=3600&X-Amz-Signature=c49a5a69147a1a96a6dd2164a10a2e717e0bd8486a03e7c7bb02189d158a95d7&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22family-navigation-and-wallet-hero.zip%22&response-content-type=application%2Fzip&x-id=GetObject
+Screenshot: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/01-section/original.png
+Live preview: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/01-section/preview.html
+
+## 2. Explore Ethereum
+
+Folder: src/sections/explore-ethereum/, wrapper class: explore-ethereum-root
+Source ZIP: https://21st-sites-review.c65c8ba13697ad2e3b97b0ccff517f03.r2.cloudflarestorage.com/sites-v1/source/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/02-section/source.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ec0fc1f90161d267f4db1a6b3ed2de2c%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T162332Z&X-Amz-Expires=3600&X-Amz-Signature=637e30f6a4f2acaabb428c576129d03bdd0517ff51d14be5a8b58894d8ba09dd&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22family-explore-ethereum.zip%22&response-content-type=application%2Fzip&x-id=GetObject
+Screenshot: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/02-section/original.png
+Live preview: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/02-section/preview.html
+
+## 3. Send, receive, and swap
+
+Folder: src/sections/send-receive-and-swap/, wrapper class: send-receive-and-swap-root
+Source ZIP: https://21st-sites-review.c65c8ba13697ad2e3b97b0ccff517f03.r2.cloudflarestorage.com/sites-v1/source/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/03-section/source.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ec0fc1f90161d267f4db1a6b3ed2de2c%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T162332Z&X-Amz-Expires=3600&X-Amz-Signature=dd570a0182169c7d4741a004bedd441ea85b6f768df4ef6ca3e569cceee7a4e9&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22family-send-receive-and-swap.zip%22&response-content-type=application%2Fzip&x-id=GetObject
+Screenshot: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/03-section/original.png
+Live preview: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/03-section/preview.html
+
+## 4. Wallet capabilities
+
+Folder: src/sections/wallet-capabilities/, wrapper class: wallet-capabilities-root
+Source ZIP: https://21st-sites-review.c65c8ba13697ad2e3b97b0ccff517f03.r2.cloudflarestorage.com/sites-v1/source/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/04-section/source.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ec0fc1f90161d267f4db1a6b3ed2de2c%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T162332Z&X-Amz-Expires=3600&X-Amz-Signature=40e3482d05553483503cfbe42a89c4ba847be6929489052da6b54186f2fa2980&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22family-wallet-capabilities.zip%22&response-content-type=application%2Fzip&x-id=GetObject
+Screenshot: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/04-section/original.png
+Live preview: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/04-section/preview.html
+
+## 5. NFT experience
+
+Folder: src/sections/nft-experience/, wrapper class: nft-experience-root
+Source ZIP: https://21st-sites-review.c65c8ba13697ad2e3b97b0ccff517f03.r2.cloudflarestorage.com/sites-v1/source/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/05-section/source.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ec0fc1f90161d267f4db1a6b3ed2de2c%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T162332Z&X-Amz-Expires=3600&X-Amz-Signature=4ce8ce93165d641f76e84fa558e32fe9776ababfc0fa7c3d9bfe846d6efad2c8&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22family-nft-experience.zip%22&response-content-type=application%2Fzip&x-id=GetObject
+Screenshot: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/05-section/original.png
+Live preview: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/05-section/preview.html
+
+## 6. Watch wallets
+
+Folder: src/sections/watch-wallets/, wrapper class: watch-wallets-root
+Source ZIP: https://21st-sites-review.c65c8ba13697ad2e3b97b0ccff517f03.r2.cloudflarestorage.com/sites-v1/source/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/06-section/source.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ec0fc1f90161d267f4db1a6b3ed2de2c%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T162332Z&X-Amz-Expires=3600&X-Amz-Signature=73fdb54922b74e0e981697a1d1f84a47174ca9a4f2871529dd2a3c3e5e56b1be&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22family-watch-wallets.zip%22&response-content-type=application%2Fzip&x-id=GetObject
+Screenshot: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/06-section/original.png
+Live preview: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/06-section/preview.html
+
+## 7. Understand wallet activity
+
+Folder: src/sections/understand-wallet-activity/, wrapper class: understand-wallet-activity-root
+Source ZIP: https://21st-sites-review.c65c8ba13697ad2e3b97b0ccff517f03.r2.cloudflarestorage.com/sites-v1/source/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/07-section/source.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ec0fc1f90161d267f4db1a6b3ed2de2c%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T162332Z&X-Amz-Expires=3600&X-Amz-Signature=0b323b94e30bf880112b31d8149f23f7d646b1beb572b2339308205e97788392&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22family-understand-wallet-activity.zip%22&response-content-type=application%2Fzip&x-id=GetObject
+Screenshot: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/07-section/original.png
+Live preview: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/07-section/preview.html
+
+## 8. Wallet security
+
+Folder: src/sections/wallet-security/, wrapper class: wallet-security-root
+Source ZIP: https://21st-sites-review.c65c8ba13697ad2e3b97b0ccff517f03.r2.cloudflarestorage.com/sites-v1/source/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/08-section/source.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ec0fc1f90161d267f4db1a6b3ed2de2c%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T162332Z&X-Amz-Expires=3600&X-Amz-Signature=55f35895b23c5d5a0165b82c569ddcc9d199b170177d955a2fc68c444cb6fa95&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22family-wallet-security.zip%22&response-content-type=application%2Fzip&x-id=GetObject
+Screenshot: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/08-section/original.png
+Live preview: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/08-section/preview.html
+
+## 9. Onboarding and wallet management
+
+Folder: src/sections/onboarding-and-wallet/, wrapper class: onboarding-and-wallet-root
+Source ZIP: https://21st-sites-review.c65c8ba13697ad2e3b97b0ccff517f03.r2.cloudflarestorage.com/sites-v1/source/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/09-section/source.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ec0fc1f90161d267f4db1a6b3ed2de2c%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T162332Z&X-Amz-Expires=3600&X-Amz-Signature=b811cb7890c6a89f1622eb8f9c7a98e1faf8d730d8db7c7c7e1209044af40ada&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22family-onboarding-and-wallet-management.zip%22&response-content-type=application%2Fzip&x-id=GetObject
+Screenshot: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/09-section/original.png
+Live preview: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/09-section/preview.html
+
+## 10. Latest from Family
+
+Folder: src/sections/latest-from-family/, wrapper class: latest-from-family-root
+Source ZIP: https://21st-sites-review.c65c8ba13697ad2e3b97b0ccff517f03.r2.cloudflarestorage.com/sites-v1/source/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/10-section/source.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ec0fc1f90161d267f4db1a6b3ed2de2c%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T162332Z&X-Amz-Expires=3600&X-Amz-Signature=e4dde9522b89b7d42b0d6af43c96438d10ce80faca870b4f525d53a3beaec561&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22family-latest-from-family.zip%22&response-content-type=application%2Fzip&x-id=GetObject
+Screenshot: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/10-section/original.png
+Live preview: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/10-section/preview.html
+
+## 11. Details and real-time monitoring
+
+Folder: src/sections/details-and-real-time/, wrapper class: details-and-real-time-root
+Source ZIP: https://21st-sites-review.c65c8ba13697ad2e3b97b0ccff517f03.r2.cloudflarestorage.com/sites-v1/source/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/11-section/source.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ec0fc1f90161d267f4db1a6b3ed2de2c%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T162332Z&X-Amz-Expires=3600&X-Amz-Signature=c7a841a0d1e0cc6999a93bb08fbdfc640a5124c27b8a1ba4753013456a000feb&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22family-details-and-real-time-monitoring.zip%22&response-content-type=application%2Fzip&x-id=GetObject
+Screenshot: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/11-section/original.png
+Live preview: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/11-section/preview.html
+
+## 12. Protect your assets
+
+Folder: src/sections/protect-your-assets/, wrapper class: protect-your-assets-root
+Source ZIP: https://21st-sites-review.c65c8ba13697ad2e3b97b0ccff517f03.r2.cloudflarestorage.com/sites-v1/source/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/12-section/source.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ec0fc1f90161d267f4db1a6b3ed2de2c%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T162332Z&X-Amz-Expires=3600&X-Amz-Signature=4e97bef80da14538982d7e0a9801046140f9193f1ed6d94d52040bb662319043&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22family-protect-your-assets.zip%22&response-content-type=application%2Fzip&x-id=GetObject
+Screenshot: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/12-section/original.png
+Live preview: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/12-section/preview.html
+
+## 13. Organise your wallet
+
+Folder: src/sections/organise-your-wallet/, wrapper class: organise-your-wallet-root
+Source ZIP: https://21st-sites-review.c65c8ba13697ad2e3b97b0ccff517f03.r2.cloudflarestorage.com/sites-v1/source/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/13-section/source.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ec0fc1f90161d267f4db1a6b3ed2de2c%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T162332Z&X-Amz-Expires=3600&X-Amz-Signature=21396a6dc398bc4ebd2c830e1c8093924a538473fdf3fea26d51fb761a18d95f&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22family-organise-your-wallet.zip%22&response-content-type=application%2Fzip&x-id=GetObject
+Screenshot: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/13-section/original.png
+Live preview: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/13-section/preview.html
+
+## 14. See everything clearly
+
+Folder: src/sections/see-everything-clearly/, wrapper class: see-everything-clearly-root
+Source ZIP: https://21st-sites-review.c65c8ba13697ad2e3b97b0ccff517f03.r2.cloudflarestorage.com/sites-v1/source/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/14-section/source.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ec0fc1f90161d267f4db1a6b3ed2de2c%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T162332Z&X-Amz-Expires=3600&X-Amz-Signature=367def910428ed9211e3be657794a7d13216667b85fa8dc5e075b9654d2651e9&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22family-see-everything-clearly.zip%22&response-content-type=application%2Fzip&x-id=GetObject
+Screenshot: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/14-section/original.png
+Live preview: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/14-section/preview.html
+
+## 15. Friends of Family
+
+Folder: src/sections/friends-of-family/, wrapper class: friends-of-family-root
+Source ZIP: https://21st-sites-review.c65c8ba13697ad2e3b97b0ccff517f03.r2.cloudflarestorage.com/sites-v1/source/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/15-section/source.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ec0fc1f90161d267f4db1a6b3ed2de2c%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T162332Z&X-Amz-Expires=3600&X-Amz-Signature=6af5974f83a93107ffd6720740590591b40b4b44c0d205d2441670ec5abf9bfb&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22family-friends-of-family.zip%22&response-content-type=application%2Fzip&x-id=GetObject
+Screenshot: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/15-section/original.png
+Live preview: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/15-section/preview.html
+
+## 16. Frequently asked questions
+
+Folder: src/sections/frequently-asked-questions/, wrapper class: frequently-asked-questions-root
+Source ZIP: https://21st-sites-review.c65c8ba13697ad2e3b97b0ccff517f03.r2.cloudflarestorage.com/sites-v1/source/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/16-section/source.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ec0fc1f90161d267f4db1a6b3ed2de2c%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T162332Z&X-Amz-Expires=3600&X-Amz-Signature=9c8bb3814cfc90d7579c9af247e6fe7df1ed7f49411fe276ea32d86735040284&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22family-frequently-asked-questions.zip%22&response-content-type=application%2Fzip&x-id=GetObject
+Screenshot: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/16-section/original.png
+Live preview: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/16-section/preview.html
+
+## 17. Explore Family download call to action
+
+Folder: src/sections/explore-family-download-call/, wrapper class: explore-family-download-call-root
+Source ZIP: https://21st-sites-review.c65c8ba13697ad2e3b97b0ccff517f03.r2.cloudflarestorage.com/sites-v1/source/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/17-section/source.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ec0fc1f90161d267f4db1a6b3ed2de2c%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T162332Z&X-Amz-Expires=3600&X-Amz-Signature=4d4f733bcb7600c882b260e25aa7f637844d8cbf9078d346a8ad0fc5a73a0acb&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22family-explore-family-download-call-to-action.zip%22&response-content-type=application%2Fzip&x-id=GetObject
+Screenshot: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/17-section/original.png
+Live preview: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/17-section/preview.html
+
+## 18. Footer
+
+Folder: src/sections/footer/, wrapper class: footer-root
+Source ZIP: https://21st-sites-review.c65c8ba13697ad2e3b97b0ccff517f03.r2.cloudflarestorage.com/sites-v1/source/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/18-section/source.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ec0fc1f90161d267f4db1a6b3ed2de2c%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T162332Z&X-Amz-Expires=3600&X-Amz-Signature=74ba7519cdd689d2fe546beb3ce5764e4746fcd613ef378d36929493776c0462&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22family-footer.zip%22&response-content-type=application%2Fzip&x-id=GetObject
+Screenshot: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/18-section/original.png
+Live preview: https://assets.21st.dev/sites-v1/published/b55b2b348e86ced176baa3807324427ef8de23e4263b1e251cba80e4d592e014/18-section/preview.html
+
+The source links open for 1 hour. If one has expired, ask me to copy this prompt again (or call get_site_section again); it costs nothing more. If you cannot download these URLs, ask me to attach the ZIPs. Do not invent missing source or assets.
+
+# Personal taste
+Personal · v1

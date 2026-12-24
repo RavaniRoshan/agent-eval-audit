@@ -1,0 +1,156 @@
+---
+import StatusPill from './StatusPill.astro';
+import { ROUTE_PRESETS } from '../data/routes';
+
+const base = import.meta.env.BASE_URL;
+const provenanceItems = [
+  'SWE-bench Verified',
+  'ASSERT-KTH',
+  'Devstral-2',
+  'Qwen3-32B',
+  'DeepSWE-Preview',
+  'OpenAI-compat',
+  'Messages API',
+  'Responses API',
+];
+---
+
+<section class="hero-stage" aria-labelledby="hero-heading">
+  <div class="wrap hero-stage-inner">
+    <div class="hero-stage-grid">
+      <div class="hero-stage-copy">
+        <div class="hero-stage-eyebrow">
+          <span class="hero-stage-brand">Aperture</span>
+          <span class="hero-stage-sep" aria-hidden="true">/</span>
+          <span>Compatibility infrastructure</span>
+        </div>
+
+        <h1 id="hero-heading" class="hero-stage-h1">
+          Compatibility infrastructure for AI agents.
+        </h1>
+
+        <p class="hero-stage-lede">
+          <span class="hero-stage-lede-strong">Aperture is in research and early development.</span>{' '}
+          We are building ways for engineering teams to catch AI integration failures across
+          models, SDKs, and gateways before they reach production.
+        </p>
+
+        <div class="hero-stage-actions">
+          <a
+            class="Button hero-btn-primary"
+            href="https://github.com/RavaniRoshan/agent-eval-audit"
+          >
+            Read the research
+          </a>
+          <a class="Button hero-btn-secondary" href="#concept">
+            Inspect the check trace
+          </a>
+        </div>
+
+        <p class="hero-stage-note">
+          Illustrative preview · Grounded in published Dec 23 evaluation records
+        </p>
+      </div>
+
+      <div class="hero-window-wrap">
+        <svg class="hero-arcs" viewBox="0 0 560 440" fill="none" aria-hidden="true">
+          <circle cx="320" cy="220" r="190" stroke="rgba(16, 132, 254, 0.28)" stroke-width="1.25" />
+          <circle cx="250" cy="240" r="165" stroke="rgba(255, 255, 255, 0.14)" stroke-width="1" />
+          <path
+            d="M72 340C150 405 320 420 470 340"
+            stroke="rgba(255, 255, 255, 0.1)"
+            stroke-width="1"
+          />
+        </svg>
+
+        <div class="hero-window" role="region" aria-label="Interactive Aperture compatibility window">
+          <div class="hero-window-chrome">
+            <div class="window-dots" aria-hidden="true">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-amber"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <div class="window-address mono">aperture · pre-release route inspector</div>
+          </div>
+
+          <div class="hero-window-body">
+            <aside class="window-sidebar" aria-label="Route presets in preview window">
+              <div class="window-ws">
+                <span class="window-ws-dot" aria-hidden="true"></span>
+                <span>Aperture</span>
+              </div>
+              <p class="window-nav-heading">Illustrative routes</p>
+              <div class="window-nav-list" role="tablist" aria-label="Hero preview route presets" data-hero-tabs>
+                {ROUTE_PRESETS.map((preset, idx) => (
+                  <button
+                    class="window-nav-item"
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === 0 ? 'true' : 'false'}
+                    data-hero-tab={preset.id}
+                  >
+                    <span class="window-nav-dot" aria-hidden="true"></span>
+                    <span>{preset.shortLabel}</span>
+                  </button>
+                ))}
+              </div>
+              <p class="window-nav-heading">Study records</p>
+              <a class="window-nav-link" href={`${base}research/`}>
+                <span>FINAL_REPORT.md</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a class="window-nav-link" href={`${base}concept/`}>
+                <span>Full 5-step trace</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </aside>
+
+            <div class="window-main">
+              {ROUTE_PRESETS.map((preset, idx) => (
+                <div
+                  class="window-pane"
+                  data-hero-panel={preset.id}
+                  hidden={idx !== 0 ? true : undefined}
+                >
+                  <div class="window-pane-head">
+                    <span class="window-pane-route mono">{preset.routePath}</span>
+                    <StatusPill status={preset.turns[2].status} />
+                  </div>
+
+                  <div class="window-turns">
+                    {preset.turns.map((turn) => (
+                      <div class="window-turn-row">
+                        <span class="window-turn-label">{turn.label}</span>
+                        <span class="window-turn-reading mono tabular-nums">{turn.reading}</span>
+                        <StatusPill status={turn.status} />
+                      </div>
+                    ))}
+                  </div>
+
+                  <div class="window-snippet">
+                    <div class="window-snippet-title mono">Turn 2 · failing wire diff</div>
+                    <pre class="mono tabular-nums"><code>{preset.checks[3].snippet}</code></pre>
+                  </div>
+
+                  <div class="window-pane-foot">
+                    <span>{preset.footNote}</span>
+                    <a href={`${base}concept/`}>Inspect full trace →</a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-provenance" aria-label="Pinned datasets and protocol coverage">
+      <span class="hero-provenance-label">Pinned records &amp; targets</span>
+      <ul class="hero-provenance-list">
+        {provenanceItems.map((item) => (
+          <li class="mono">{item}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
